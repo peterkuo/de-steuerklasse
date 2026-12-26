@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" data-region="DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Compare monthly net cashflow and year-end tax reconciliation between Steuerklasse III/V, IV/IV, and IV/IV mit Faktor in Germany (2026). 100% local & offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Steuerklasse III/V vs IV/IV (DE 2026)">
+  <meta property="og:description" content="Compare monthly net cashflow and year-end tax reconciliation for German married couples — 100% local, zero tracking.">
+  <title>Steuerklasse III/V vs IV/IV (DE)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./tax.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong data-text="appTitle">Steuerklasse III/V vs IV/IV</strong>
+          <span class="region-pill" dir="ltr">DE</span>
+        </div>
+        <div class="meta-row">
+          <small class="version-line" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+          <small class="region-sub" data-text="regionNote">Germany · Tax Year 2026</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="panel-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Income &amp; Inputs</h1>
+          <div class="preset-bar" role="group" aria-label="Presets">
+            <button type="button" class="chip" id="preset65" data-text="preset65">65 / 35</button>
+            <button type="button" class="chip" id="preset80" data-text="preset80">80 / 20</button>
+            <button type="button" class="chip" id="preset50" data-text="preset50">50 / 50</button>
+            <button type="button" class="chip" id="preset100" data-text="preset100">100 / 0</button>
+          </div>
+        </div>
+
+        <div class="income-grid">
+          <div class="field-card">
+            <label for="grossA" data-text="grossALabel">Partner A Gross / Month</label>
+            <div class="money-row" dir="ltr">
+              <input id="grossA" type="number" inputmode="decimal" min="0" max="50000" step="100" value="5200">
+              <span class="unit">€</span>
+            </div>
+            <input id="rangeA" type="range" min="0" max="15000" step="100" value="5200" aria-label="Partner A Gross Slider">
+          </div>
+
+          <div class="field-card">
+            <label for="grossB" data-text="grossBLabel">Partner B Gross / Month</label>
+            <div class="money-row" dir="ltr">
+              <input id="grossB" type="number" inputmode="decimal" min="0" max="50000" step="100" value="2800">
+              <span class="unit">€</span>
+            </div>
+            <input id="rangeB" type="range" min="0" max="15000" step="100" value="2800" aria-label="Partner B Gross Slider">
+          </div>
+        </div>
+
+        <div class="input-actions">
+          <button id="swapBtn" type="button" class="btn-secondary" data-text="swapLabel">Swap A ⇄ B</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetLabel">Reset</button>
+        </div>
+
+        <div class="quick-options">
+          <div class="opt-group">
+            <span class="opt-label" data-text="churchLabel">Church tax</span>
+            <div class="seg-group" id="churchGroup" role="group">
+              <button type="button" class="seg is-active" data-church="0" data-text="churchNone">None</button>
+              <button type="button" class="seg" data-church="0.08" data-text="church8">8 % (BY/BW)</button>
+              <button type="button" class="seg" data-church="0.09" data-text="church9">9 %</button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <span class="opt-label" data-text="childrenLabel">Children (Care ins.)</span>
+            <div class="seg-group" id="kidsGroup" role="group">
+              <button type="button" class="seg is-active" data-kids="0" data-text="children0">0</button>
+              <button type="button" class="seg" data-kids="1" data-text="children1">1</button>
+              <button type="button" class="seg" data-kids="2" data-text="children2">2</button>
+              <button type="button" class="seg" data-kids="3" data-text="children3">3+</button>
+            </div>
+          </div>
+        </div>
+
+        <details id="advancedOpts" class="advanced-box">
+          <summary data-text="advancedSummary">More parameters (Zusatzbeitrag, PKV, Saxony, III/V)</summary>
+          <div class="advanced-grid">
+            <label class="inline-field">
+              <span data-text="kvZusatzLabel">GKV Zusatzbeitrag (%)</span>
+              <input id="kvZusatz" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.9">
+            </label>
+
+            <label class="inline-check">
+              <input id="isSaxony" type="checkbox">
+              <span data-text="saxonyLabel">Saxony state rule (PV +0.5%)</span>
+            </label>
+
+            <label class="inline-field">
+              <span data-text="kvTypeALabel">Health insurance A</span>
+              <select id="kvTypeA">
+                <option value="gkv" data-text="kvGkv">GKV (statutory)</option>
+                <option value="pkv" data-text="kvPkv">PKV (private)</option>
+              </select>
+            </label>
+
+            <label class="inline-field" id="pkvAWrap" hidden>
+              <span data-text="pkvALabel">PKV employee share A / mo (€)</span>
+              <input id="pkvA" type="number" inputmode="decimal" min="0" max="3000" step="10" value="450">
+            </label>
+
+            <label class="inline-field">
+              <span data-text="kvTypeBLabel">Health insurance B</span>
+              <select id="kvTypeB">
+                <option value="gkv" data-text="kvGkv">GKV (statutory)</option>
+                <option value="pkv" data-text="kvPkv">PKV (private)</option>
+              </select>
+            </label>
+
+            <label class="inline-field" id="pkvBWrap" hidden>
+              <span data-text="pkvBLabel">PKV employee share B / mo (€)</span>
+              <input id="pkvB" type="number" inputmode="decimal" min="0" max="3000" step="10" value="450">
+            </label>
+
+            <label class="inline-field">
+              <span data-text="class3HolderLabel">Assign Class III to</span>
+              <select id="class3Holder">
+                <option value="auto" data-text="class3Auto">Auto (higher earner)</option>
+                <option value="A" data-text="class3A">Partner A</option>
+                <option value="B" data-text="class3B">Partner B</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="results-col" aria-labelledby="resultsHeading">
+        <div class="panel takeaway-panel">
+          <div class="takeaway-top">
+            <div>
+              <h2 id="resultsHeading" data-text="resultsHeading">Comparison: Monthly Cashflow &amp; Year-End</h2>
+              <p class="takeaway-sub" data-text="takeawayTitle">True annual tax is identical – only monthly timing differs</p>
+            </div>
+            <div class="factor-box">
+              <span class="factor-label" data-text="takeawayFactor">Computed Faktor (§ 39f EStG)</span>
+              <strong id="faktorValue" class="num" dir="ltr">0,964</strong>
+            </div>
+          </div>
+          <div class="share-row">
+            <button id="shareBtn" type="button" class="btn-accent" data-text="shareBtn">Share</button>
+            <button id="copyBtn" type="button" class="btn-secondary" data-text="copyBtn">Copy summary</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+          <!-- Card 1: IV / IV -->
+          <article class="tax-card" id="cardIv">
+            <div class="card-head">
+              <h3 data-text="cardIvTitle">Steuerklasse IV / IV</h3>
+              <span class="badge badge-neutral" data-text="badgeOptional">Optional filing</span>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
+              <div class="metric-row">
+                <output id="ivNetTotal" class="num hero-num" dir="ltr">0 €</output>
+                <span class="delta-pill delta-base" id="ivDelta" data-text="deltaBase">Baseline</span>
+              </div>
+            </div>
+            <dl class="breakdown">
+              <div><dt data-text="partnerALine">Partner A</dt><dd id="ivNetA" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="partnerBLine">Partner B</dt><dd id="ivNetB" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="ivTax" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="ivSv" class="num" dir="ltr">0 €</dd></div>
+            </dl>
+            <div class="reconcile-box" id="ivReconBox">
+              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
+              <strong id="ivReconVal" class="num recon-val" dir="ltr">0 €</strong>
+            </div>
+            <div class="annual-foot">
+              <span data-text="annualNetLabel">Annual Net after tax return</span>
+              <strong id="ivAnnualNet" class="num" dir="ltr">0 €</strong>
+            </div>
+          </article>
+
+          <!-- Card 2: III / V -->
+          <article class="tax-card" id="cardIii">
+            <div class="card-head">
+              <h3 id="iiiCardTitle" data-text="cardIiiTitle">Steuerklasse III / V</h3>
+              <span class="badge badge-warn" data-text="badgeMandatory">Mandatory filing</span>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
+              <div class="metric-row">
+                <output id="iiiNetTotal" class="num hero-num" dir="ltr">0 €</output>
+                <span class="delta-pill" id="iiiDelta" dir="ltr">+0 €</span>
+              </div>
+            </div>
+            <dl class="breakdown">
+              <div><dt id="iiiPartnerALabel" data-text="partnerALine">Partner A</dt><dd id="iiiNetA" class="num" dir="ltr">0 €</dd></div>
+              <div><dt id="iiiPartnerBLabel" data-text="partnerBLine">Partner B</dt><dd id="iiiNetB" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="iiiTax" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="iiiSv" class="num" dir="ltr">0 €</dd></div>
+            </dl>
+            <div class="reconcile-box" id="iiiReconBox">
+              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
+              <strong id="iiiReconVal" class="num recon-val" dir="ltr">0 €</strong>
+            </div>
+            <div class="annual-foot">
+              <span data-text="annualNetLabel">Annual Net after tax return</span>
+              <strong id="iiiAnnualNet" class="num" dir="ltr">0 €</strong>
+            </div>
+          </article>
+
+          <!-- Card 3: IV / IV mit Faktor -->
+          <article class="tax-card card-featured" id="cardFaktor">
+            <div class="card-head">
+              <h3 id="faktorCardTitle" data-text="cardFaktorTitle">IV / IV mit Faktor</h3>
+              <span class="badge badge-warn" data-text="badgeMandatory">Mandatory filing</span>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
+              <div class="metric-row">
+                <output id="faktorNetTotal" class="num hero-num" dir="ltr">0 €</output>
+                <span class="delta-pill" id="faktorDelta" dir="ltr">+0 €</span>
+              </div>
+            </div>
+            <dl class="breakdown">
+              <div><dt data-text="partnerALine">Partner A</dt><dd id="faktorNetA" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="partnerBLine">Partner B</dt><dd id="faktorNetB" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="faktorTax" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="faktorSv" class="num" dir="ltr">0 €</dd></div>
+            </dl>
+            <div class="reconcile-box" id="faktorReconBox">
+              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
+              <strong id="faktorReconVal" class="num recon-val" dir="ltr">0 €</strong>
+            </div>
+            <div class="annual-foot">
+              <span data-text="annualNetLabel">Annual Net after tax return</span>
+              <strong id="faktorAnnualNet" class="num" dir="ltr">0 €</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="chart-head">
+            <h2 data-text="chartHeading">Annual View: Monthly Net vs Year-End Settlement</h2>
+            <div class="chart-legend">
+              <span><i class="dot dot-monthly"></i><span data-text="chartMonthlyBar">12× Monthly Net</span></span>
+              <span><i class="dot dot-refund"></i><span data-text="chartRefundBar">+ Refund</span></span>
+              <span><i class="dot dot-owed"></i><span data-text="chartOwedBar">− Tax owed</span></span>
+            </div>
+          </div>
+          <div class="bars-list" id="barsList">
+            <div class="bar-row">
+              <span class="bar-name">IV / IV</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barIvFill"></div><div class="bar-adj" id="barIvAdj"></div></div>
+              <span class="bar-total num" id="barIvTotal" dir="ltr">0 €</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">III / V</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barIiiFill"></div><div class="bar-adj" id="barIiiAdj"></div></div>
+              <span class="bar-total num" id="barIiiTotal" dir="ltr">0 €</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">IV + F</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barFaktorFill"></div><div class="bar-adj" id="barFaktorAdj"></div></div>
+              <span class="bar-total num" id="barFaktorTotal" dir="ltr">0 €</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel notes-panel">
+          <h2 data-text="notesHeading">Practical Notes</h2>
+          <ul>
+            <li data-text="noteFiling"></li>
+            <li data-text="noteBenefits"></li>
+            <li data-text="noteJoint"></li>
+          </ul>
+          <p class="disclaimer" data-text="disclaimer"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <p data-text="helpIntro"></p>
+    <h3 data-text="helpFormulaTitle">2026 Calculation Basis (Germany)</h3>
+    <p data-text="helpFormulaBody"></p>
+    <h3 data-text="helpScopeTitle">Scope (DE only)</h3>
+    <p data-text="helpScopeBody"></p>
+    <p class="disclaimer" data-text="disclaimer"></p>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="de-steuerklasse.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=de-steuerklasse&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" data-text="undoLabel" hidden>Undo</button>
+  </div>
+</body>
+</html>
