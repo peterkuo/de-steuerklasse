@@ -34,7 +34,9 @@ node tools/preview.mjs
 ## GitHub 儲存庫、Pages 與公開清單狀態
 - 儲存庫：`peterkuo/de-steuerklasse`（public，`main` 根目錄 GitHub Pages）
 - 正式網址：`https://peterkuo.github.io/de-steuerklasse/`
-- 公開清單投遞：採 `node ../webapp-kit/tools/publish-app.mjs de-steuerklasse --publish --queue` 投遞佇列（標記 `data-region="DE"` 與 `Beta` 資訊於投遞/交接紀錄，待 `webApps` 公關批次 `flush`）。
+- Pages 狀態：`built`（`v001` 上線驗證 `index.html`、`version.js`、`offline.html` 皆 HTTP 200，`smoke.mjs --url` PASS）
+- 說明：因目前本機 GitHub OAuth Token 含 `repo` 權限但無 `workflow` 權限，初始提交未包含 `.github/workflows/verify.yml`，改由本機完整執行 `verify.mjs`、`state-test.mjs`、`stability-lint.mjs`、`stability-smoke.mjs` 與 Headless CDP E2E 驗收。
+- 公開清單投遞：已透過 `publish-app.mjs de-steuerklasse --publish --queue` 原子投遞至 `directory_queue`（`id: 203`、`status: pending`、標記 `(A) DE` / `data-region="DE"` / `Beta`），待 `webApps` 窗口執行 `flush` 合併收錄；`catalog.local` 已登記。
 
 ## 已測項目與待確認事項
 - **已測項目（2026-12-26）**：
@@ -44,4 +46,5 @@ node tools/preview.mjs
   - `node ../webapp-kit/tools/stability-lint.mjs de-steuerklasse`：`0 error(s), 0 warn(s)`
   - `node ../webapp-kit/tools/stability-smoke.mjs de-steuerklasse`：`5/5 gates` PASS
   - Headless Edge CDP 實測：桌機 (`1280x800`) 與手機 (`390x844`) 含展開進階參數零水平溢位、零遮擋、手機按鈕觸控尺寸達標；presets / swap / reset+undo / `localStorage` 重載還原 / URL hash 載入 / `de` 語系切換 / `file://offline.html` 離線單檔操作全數通過，0 `console.error` / `pageerror`。
-- **實機待測項目**：iOS Safari / Android Chrome 實體手機加入主畫面圖示名稱與安全區實測（待正式站上線後驗證）。
+  - 正式站驗證：`node tools/smoke.mjs --url https://peterkuo.github.io/de-steuerklasse/` PASS（`v001`）。
+- **實機待測項目**：iOS Safari / Android Chrome 實體手機加入主畫面圖示名稱與安全區實測。
