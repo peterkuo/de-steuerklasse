@@ -1,0 +1,2198 @@
+<!doctype html>
+<html lang="en" data-region="DE">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Compare monthly net cashflow and year-end tax reconciliation between Steuerklasse III/V, IV/IV, and IV/IV mit Faktor in Germany (2026). 100% local & offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Steuerklasse III/V vs IV/IV (DE 2026)">
+  <meta property="og:description" content="Compare monthly net cashflow and year-end tax reconciliation for German married couples — 100% local, zero tracking.">
+  <title>Steuerklasse III/V vs IV/IV (DE)</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #243028;
+  --muted: #5a655d;
+  --accent: #345747;
+  --accent-soft: #e6eee9;
+  --warn: #9b4a2b;
+  --warn-soft: #f7ebe6;
+  --line: #dfddd2;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 40px;
+  font: 100%/1.5 system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(32px, 4svh, 56px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 24px; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+main {
+  width: min(100%, 66rem);
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.title-row strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+.region-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-top: 2px;
+}
+.version-line {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.byline {
+  opacity: 0.85;
+}
+.region-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius);
+  background: #e5e3d8;
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active {
+  filter: brightness(0.92);
+}
+:focus-visible {
+  outline: 3px solid #246454;
+  outline-offset: 2px;
+}
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+}
+#help {
+  font-weight: 700;
+  width: var(--tap-min);
+  padding: 8px;
+}
+
+/* Workspace Grid */
+.workspace {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+@media (min-width: 880px) {
+  .workspace {
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 650;
+}
+h1 { font-size: 1.02rem; }
+h2 { font-size: 0.98rem; }
+h3 { font-size: 0.96rem; }
+
+/* Presets */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  background: #edece2;
+  border-radius: 999px;
+}
+@media (max-width: 480px) {
+  .chip { min-height: 44px; padding: 6px 12px; }
+}
+
+/* Inputs */
+.income-grid {
+  display: grid;
+  gap: 10px;
+}
+.field-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+.field-card label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.money-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.money-row input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 1.18rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  font-weight: 600;
+  color: var(--muted);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 28px;
+  margin: 0;
+  cursor: pointer;
+}
+.input-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.input-actions button {
+  flex: 1;
+}
+.btn-secondary {
+  background: #e5e3d8;
+  font-weight: 550;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.quick-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.opt-group {
+  display: grid;
+  gap: 5px;
+}
+.opt-label {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.seg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seg {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  background: #edece2;
+  border-radius: 10px;
+}
+.seg.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* Advanced Collapsible */
+.advanced-box {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.advanced-box summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.advanced-grid {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+}
+.inline-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.86rem;
+}
+.inline-field input,
+.inline-field select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 6px 10px;
+}
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.inline-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Results Column */
+.results-col {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.takeaway-panel {
+  display: grid;
+  gap: 12px;
+}
+.takeaway-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.takeaway-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.factor-box {
+  background: var(--accent-soft);
+  padding: 8px 14px;
+  border-radius: 12px;
+  display: grid;
+  gap: 2px;
+  text-align: right;
+}
+.factor-label {
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.factor-box strong {
+  font-size: 1.32rem;
+  color: var(--accent);
+}
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-row button {
+  flex: 1 1 9rem;
+}
+
+/* 3 Comparison Cards */
+.cards-grid {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 680px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tax-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+.card-featured {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.badge {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.badge-neutral {
+  background: #eceae0;
+  color: var(--muted);
+}
+.badge-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.hero-metric {
+  display: grid;
+  gap: 2px;
+}
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hero-num {
+  font-size: 1.48rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.delta-pill {
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.delta-pill.is-neg {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.delta-base {
+  background: #eceae0;
+  color: var(--muted);
+}
+
+.breakdown {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-size: 0.86rem;
+}
+.breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.breakdown dt {
+  color: var(--muted);
+}
+.breakdown dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.reconcile-box {
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #eceae0;
+}
+.reconcile-box.is-refund {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.reconcile-box.is-owed {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.recon-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.recon-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.annual-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.annual-foot strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+/* Visual Comparison Chart */
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.dot-monthly { background: #345747; }
+.dot-refund { background: #7aa38f; }
+.dot-owed { background: #b86443; }
+.bars-list {
+  display: grid;
+  gap: 8px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr) 5.6rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+.bar-name {
+  font-weight: 650;
+}
+.bar-track {
+  height: 18px;
+  background: #eceae0;
+  border-radius: 999px;
+  display: flex;
+  overflow: hidden;
+}
+.bar-fill {
+  background: #345747;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+.bar-adj {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+.bar-adj.is-refund { background: #7aa38f; }
+.bar-adj.is-owed { background: #b86443; }
+.bar-total {
+  text-align: right;
+  font-weight: 650;
+}
+
+/* Notes & Disclaimer */
+.notes-panel ul {
+  margin: 8px 0 10px;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+.disclaimer {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Help Dialog & Shared Kit Styles */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop {
+  background: #262d294d;
+}
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+dialog h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+dialog p {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+}
+#offline {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+dialog footer {
+  border-top: 1px solid #d3d3c9;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+dialog footer a, dialog summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#update[hidden] { display: none; }
+#update {
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #e5e3d8;
+  overflow-wrap: anywhere;
+}
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) {
+  display: block;
+  margin-block: 6px;
+  font-size: 0.92rem;
+}
+
+/* Version History */
+#versions {
+  margin-block: 1rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#versions summary {
+  display: list-item;
+  margin: 0;
+  padding-block: 12px;
+  min-height: 46px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+#pastVersions a, #allVersions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: var(--line);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  min-width: 48px;
+  min-height: 44px;
+  text-align: center;
+  touch-action: manipulation;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+/* Top-Layer Toast (R098) */
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 26rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+#undoBtn {
+  min-height: 32px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong data-text="appTitle">Steuerklasse III/V vs IV/IV</strong>
+          <span class="region-pill" dir="ltr">DE</span>
+        </div>
+        <div class="meta-row">
+          <small class="version-line" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+          <small class="region-sub" data-text="regionNote">Germany · Tax Year 2026</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="panel-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Income &amp; Inputs</h1>
+          <div class="preset-bar" role="group" aria-label="Presets">
+            <button type="button" class="chip" id="preset65" data-text="preset65">65 / 35</button>
+            <button type="button" class="chip" id="preset80" data-text="preset80">80 / 20</button>
+            <button type="button" class="chip" id="preset50" data-text="preset50">50 / 50</button>
+            <button type="button" class="chip" id="preset100" data-text="preset100">100 / 0</button>
+          </div>
+        </div>
+
+        <div class="income-grid">
+          <div class="field-card">
+            <label for="grossA" data-text="grossALabel">Partner A Gross / Month</label>
+            <div class="money-row" dir="ltr">
+              <input id="grossA" type="number" inputmode="decimal" min="0" max="50000" step="100" value="5200">
+              <span class="unit">€</span>
+            </div>
+            <input id="rangeA" type="range" min="0" max="15000" step="100" value="5200" aria-label="Partner A Gross Slider">
+          </div>
+
+          <div class="field-card">
+            <label for="grossB" data-text="grossBLabel">Partner B Gross / Month</label>
+            <div class="money-row" dir="ltr">
+              <input id="grossB" type="number" inputmode="decimal" min="0" max="50000" step="100" value="2800">
+              <span class="unit">€</span>
+            </div>
+            <input id="rangeB" type="range" min="0" max="15000" step="100" value="2800" aria-label="Partner B Gross Slider">
+          </div>
+        </div>
+
+        <div class="input-actions">
+          <button id="swapBtn" type="button" class="btn-secondary" data-text="swapLabel">Swap A ⇄ B</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetLabel">Reset</button>
+        </div>
+
+        <div class="quick-options">
+          <div class="opt-group">
+            <span class="opt-label" data-text="churchLabel">Church tax</span>
+            <div class="seg-group" id="churchGroup" role="group">
+              <button type="button" class="seg is-active" data-church="0" data-text="churchNone">None</button>
+              <button type="button" class="seg" data-church="0.08" data-text="church8">8 % (BY/BW)</button>
+              <button type="button" class="seg" data-church="0.09" data-text="church9">9 %</button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <span class="opt-label" data-text="childrenLabel">Children (Care ins.)</span>
+            <div class="seg-group" id="kidsGroup" role="group">
+              <button type="button" class="seg is-active" data-kids="0" data-text="children0">0</button>
+              <button type="button" class="seg" data-kids="1" data-text="children1">1</button>
+              <button type="button" class="seg" data-kids="2" data-text="children2">2</button>
+              <button type="button" class="seg" data-kids="3" data-text="children3">3+</button>
+            </div>
+          </div>
+        </div>
+
+        <details id="advancedOpts" class="advanced-box">
+          <summary data-text="advancedSummary">More parameters (Zusatzbeitrag, PKV, Saxony, III/V)</summary>
+          <div class="advanced-grid">
+            <label class="inline-field">
+              <span data-text="kvZusatzLabel">GKV Zusatzbeitrag (%)</span>
+              <input id="kvZusatz" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.9">
+            </label>
+
+            <label class="inline-check">
+              <input id="isSaxony" type="checkbox">
+              <span data-text="saxonyLabel">Saxony state rule (PV +0.5%)</span>
+            </label>
+
+            <label class="inline-field">
+              <span data-text="kvTypeALabel">Health insurance A</span>
+              <select id="kvTypeA">
+                <option value="gkv" data-text="kvGkv">GKV (statutory)</option>
+                <option value="pkv" data-text="kvPkv">PKV (private)</option>
+              </select>
+            </label>
+
+            <label class="inline-field" id="pkvAWrap" hidden>
+              <span data-text="pkvALabel">PKV employee share A / mo (€)</span>
+              <input id="pkvA" type="number" inputmode="decimal" min="0" max="3000" step="10" value="450">
+            </label>
+
+            <label class="inline-field">
+              <span data-text="kvTypeBLabel">Health insurance B</span>
+              <select id="kvTypeB">
+                <option value="gkv" data-text="kvGkv">GKV (statutory)</option>
+                <option value="pkv" data-text="kvPkv">PKV (private)</option>
+              </select>
+            </label>
+
+            <label class="inline-field" id="pkvBWrap" hidden>
+              <span data-text="pkvBLabel">PKV employee share B / mo (€)</span>
+              <input id="pkvB" type="number" inputmode="decimal" min="0" max="3000" step="10" value="450">
+            </label>
+
+            <label class="inline-field">
+              <span data-text="class3HolderLabel">Assign Class III to</span>
+              <select id="class3Holder">
+                <option value="auto" data-text="class3Auto">Auto (higher earner)</option>
+                <option value="A" data-text="class3A">Partner A</option>
+                <option value="B" data-text="class3B">Partner B</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="results-col" aria-labelledby="resultsHeading">
+        <div class="panel takeaway-panel">
+          <div class="takeaway-top">
+            <div>
+              <h2 id="resultsHeading" data-text="resultsHeading">Comparison: Monthly Cashflow &amp; Year-End</h2>
+              <p class="takeaway-sub" data-text="takeawayTitle">True annual tax is identical – only monthly timing differs</p>
+            </div>
+            <div class="factor-box">
+              <span class="factor-label" data-text="takeawayFactor">Computed Faktor (§ 39f EStG)</span>
+              <strong id="faktorValue" class="num" dir="ltr">0,964</strong>
+            </div>
+          </div>
+          <div class="share-row">
+            <button id="shareBtn" type="button" class="btn-accent" data-text="shareBtn">Share</button>
+            <button id="copyBtn" type="button" class="btn-secondary" data-text="copyBtn">Copy summary</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+          <!-- Card 1: IV / IV -->
+          <article class="tax-card" id="cardIv">
+            <div class="card-head">
+              <h3 data-text="cardIvTitle">Steuerklasse IV / IV</h3>
+              <span class="badge badge-neutral" data-text="badgeOptional">Optional filing</span>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
+              <div class="metric-row">
+                <output id="ivNetTotal" class="num hero-num" dir="ltr">0 €</output>
+                <span class="delta-pill delta-base" id="ivDelta" data-text="deltaBase">Baseline</span>
+              </div>
+            </div>
+            <dl class="breakdown">
+              <div><dt data-text="partnerALine">Partner A</dt><dd id="ivNetA" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="partnerBLine">Partner B</dt><dd id="ivNetB" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="ivTax" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="ivSv" class="num" dir="ltr">0 €</dd></div>
+            </dl>
+            <div class="reconcile-box" id="ivReconBox">
+              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
+              <strong id="ivReconVal" class="num recon-val" dir="ltr">0 €</strong>
+            </div>
+            <div class="annual-foot">
+              <span data-text="annualNetLabel">Annual Net after tax return</span>
+              <strong id="ivAnnualNet" class="num" dir="ltr">0 €</strong>
+            </div>
+          </article>
+
+          <!-- Card 2: III / V -->
+          <article class="tax-card" id="cardIii">
+            <div class="card-head">
+              <h3 id="iiiCardTitle" data-text="cardIiiTitle">Steuerklasse III / V</h3>
+              <span class="badge badge-warn" data-text="badgeMandatory">Mandatory filing</span>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
+              <div class="metric-row">
+                <output id="iiiNetTotal" class="num hero-num" dir="ltr">0 €</output>
+                <span class="delta-pill" id="iiiDelta" dir="ltr">+0 €</span>
+              </div>
+            </div>
+            <dl class="breakdown">
+              <div><dt id="iiiPartnerALabel" data-text="partnerALine">Partner A</dt><dd id="iiiNetA" class="num" dir="ltr">0 €</dd></div>
+              <div><dt id="iiiPartnerBLabel" data-text="partnerBLine">Partner B</dt><dd id="iiiNetB" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="iiiTax" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="iiiSv" class="num" dir="ltr">0 €</dd></div>
+            </dl>
+            <div class="reconcile-box" id="iiiReconBox">
+              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
+              <strong id="iiiReconVal" class="num recon-val" dir="ltr">0 €</strong>
+            </div>
+            <div class="annual-foot">
+              <span data-text="annualNetLabel">Annual Net after tax return</span>
+              <strong id="iiiAnnualNet" class="num" dir="ltr">0 €</strong>
+            </div>
+          </article>
+
+          <!-- Card 3: IV / IV mit Faktor -->
+          <article class="tax-card card-featured" id="cardFaktor">
+            <div class="card-head">
+              <h3 id="faktorCardTitle" data-text="cardFaktorTitle">IV / IV mit Faktor</h3>
+              <span class="badge badge-warn" data-text="badgeMandatory">Mandatory filing</span>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
+              <div class="metric-row">
+                <output id="faktorNetTotal" class="num hero-num" dir="ltr">0 €</output>
+                <span class="delta-pill" id="faktorDelta" dir="ltr">+0 €</span>
+              </div>
+            </div>
+            <dl class="breakdown">
+              <div><dt data-text="partnerALine">Partner A</dt><dd id="faktorNetA" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="partnerBLine">Partner B</dt><dd id="faktorNetB" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="faktorTax" class="num" dir="ltr">0 €</dd></div>
+              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="faktorSv" class="num" dir="ltr">0 €</dd></div>
+            </dl>
+            <div class="reconcile-box" id="faktorReconBox">
+              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
+              <strong id="faktorReconVal" class="num recon-val" dir="ltr">0 €</strong>
+            </div>
+            <div class="annual-foot">
+              <span data-text="annualNetLabel">Annual Net after tax return</span>
+              <strong id="faktorAnnualNet" class="num" dir="ltr">0 €</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="chart-head">
+            <h2 data-text="chartHeading">Annual View: Monthly Net vs Year-End Settlement</h2>
+            <div class="chart-legend">
+              <span><i class="dot dot-monthly"></i><span data-text="chartMonthlyBar">12× Monthly Net</span></span>
+              <span><i class="dot dot-refund"></i><span data-text="chartRefundBar">+ Refund</span></span>
+              <span><i class="dot dot-owed"></i><span data-text="chartOwedBar">− Tax owed</span></span>
+            </div>
+          </div>
+          <div class="bars-list" id="barsList">
+            <div class="bar-row">
+              <span class="bar-name">IV / IV</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barIvFill"></div><div class="bar-adj" id="barIvAdj"></div></div>
+              <span class="bar-total num" id="barIvTotal" dir="ltr">0 €</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">III / V</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barIiiFill"></div><div class="bar-adj" id="barIiiAdj"></div></div>
+              <span class="bar-total num" id="barIiiTotal" dir="ltr">0 €</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">IV + F</span>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barFaktorFill"></div><div class="bar-adj" id="barFaktorAdj"></div></div>
+              <span class="bar-total num" id="barFaktorTotal" dir="ltr">0 €</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel notes-panel">
+          <h2 data-text="notesHeading">Practical Notes</h2>
+          <ul>
+            <li data-text="noteFiling"></li>
+            <li data-text="noteBenefits"></li>
+            <li data-text="noteJoint"></li>
+          </ul>
+          <p class="disclaimer" data-text="disclaimer"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <p data-text="helpIntro"></p>
+    <h3 data-text="helpFormulaTitle">2026 Calculation Basis (Germany)</h3>
+    <p data-text="helpFormulaBody"></p>
+    <h3 data-text="helpScopeTitle">Scope (DE only)</h3>
+    <p data-text="helpScopeBody"></p>
+    <p class="disclaimer" data-text="disclaimer"></p>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=de-steuerklasse&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" data-text="undoLabel" hidden>Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A) Hard region-limited app (DE): UI supports German (de) + English (en) only.
+// Unsupported browser languages fall back cleanly to English.
+const messages = {
+  "de": {
+    "name": "Deutsch",
+    "appTitle": "Steuerklasse III/V vs IV/IV",
+    "regionNote": "Deutschland · Steuerjahr 2026",
+    "inputsHeading": "Einkommen & Angaben",
+    "presetLabel": "Schnellwahl",
+    "preset65": "65 / 35",
+    "preset80": "80 / 20",
+    "preset50": "50 / 50",
+    "preset100": "100 / 0",
+    "grossALabel": "Brutto Partner A / Monat",
+    "grossBLabel": "Brutto Partner B / Monat",
+    "swapLabel": "A ⇄ B tauschen",
+    "resetLabel": "Zurücksetzen",
+    "churchLabel": "Kirchensteuer",
+    "churchNone": "Keine",
+    "church8": "8 % (BY/BW)",
+    "church9": "9 %",
+    "childrenLabel": "Kinder (Pflegevers.)",
+    "children0": "0",
+    "children1": "1",
+    "children2": "2",
+    "children3": "3+",
+    "advancedSummary": "Weitere Parameter (Zusatzbeitrag, PKV, Sachsen, III/V)",
+    "kvZusatzLabel": "GKV-Zusatzbeitrag (%)",
+    "saxonyLabel": "Bundesland Sachsen (PV +0,5 %)",
+    "kvTypeALabel": "Krankenversicherung A",
+    "kvTypeBLabel": "Krankenversicherung B",
+    "kvGkv": "GKV (gesetzlich)",
+    "kvPkv": "PKV (privat)",
+    "pkvALabel": "PKV-Beitrag A / Monat (€)",
+    "pkvBLabel": "PKV-Beitrag B / Monat (€)",
+    "class3HolderLabel": "Steuerklasse III bei",
+    "class3Auto": "Auto (höheres Brutto)",
+    "class3A": "Partner A",
+    "class3B": "Partner B",
+    "resultsHeading": "Vergleich: Monatsnetto & Jahresausgleich",
+    "takeawayTitle": "Jahressteuer bleibt gleich – Timing unterscheidet sich",
+    "takeawayFactor": "Berechneter Faktor (§ 39f EStG)",
+    "shareBtn": "Teilen",
+    "copyBtn": "Übersicht kopieren",
+    "sharedToast": "Vergleichslink geteilt.",
+    "copiedLinkToast": "Vergleichslink kopiert.",
+    "copiedSummaryToast": "Übersicht in Zwischenablage kopiert.",
+    "resetToast": "Eingaben zurückgesetzt.",
+    "undoLabel": "Rückgängig",
+    "restoredToast": "Vorherige Eingaben wiederhergestellt.",
+    "cardIvTitle": "Steuerklasse IV / IV",
+    "cardIiiTitle": "Steuerklasse III / V",
+    "cardFaktorTitle": "IV / IV mit Faktor",
+    "badgeOptional": "Antrag (freiwillig)",
+    "badgeMandatory": "Pflichtveranlagung",
+    "monthlyCoupleLabel": "Monatsnetto Paar",
+    "deltaBase": "Basis",
+    "perMonth": "/ Monat",
+    "partnerALine": "Partner A",
+    "partnerBLine": "Partner B",
+    "monthlyTaxLine": "LSt + Soli + KiSt / Mo.",
+    "monthlySvLine": "Sozialversicherung / Mo.",
+    "yearEndLabel": "Steuererklärung (Jahresausgleich)",
+    "refundLabel": "Erstattung",
+    "owedLabel": "Nachzahlung",
+    "balancedLabel": "Ausgeglichen",
+    "annualNetLabel": "Jahresnetto nach Steuererklärung",
+    "annualTaxLabel": "Jahressteuer (Splitting)",
+    "chartHeading": "Jahresvergleich: Sofort-Netto vs. Jahresausgleich",
+    "chartMonthlyBar": "12× Monatsnetto",
+    "chartRefundBar": "+ Erstattung",
+    "chartOwedBar": "− Nachzahlung",
+    "notesHeading": "Praxis-Hinweise",
+    "noteFiling": "Bei III/V und IV mit Faktor besteht Abgabepflicht für die Einkommensteuererklärung (§ 46 Abs. 2 Nr. 3a EStG).",
+    "noteBenefits": "Lohnersatzleistungen (Elterngeld, Krankengeld, ALG I) richten sich nach dem monatlichen Netto – ein rechtzeitiger Wechsel kann die Leistung beeinflussen.",
+    "noteJoint": "Bei Zusammenveranlagung zählt am Jahresende immer der gemeinsame Splittingtarif (§ 32a Abs. 5 EStG); nur der monatliche Abschlag ändert sich.",
+    "disclaimer": "Nur zur unverbindlichen lokalen Orientierung (Berechnungsstand 2026: § 32a, § 39b, § 39f EStG, BMF-PAP 2026 & SV-Rechengrößen 2026). Keine offizielle Steuer- oder Rechtsberatung.",
+    "helpIntro": "Dieses Werkzeug berechnet lokal im Browser (ohne Datenübertragung) den monatlichen Netto-Cashflow und den voraussichtlichen Jahresausgleich für verheiratete oder verpartnerte Paare in Deutschland (Rechtsstand 2026).",
+    "helpFormulaTitle": "Rechengrundlagen 2026 (Deutschland)",
+    "helpFormulaBody": "Grundfreibetrag 12.348 € (Paar 24.696 € nach § 32a EStG), Arbeitnehmer-Pauschbetrag 1.230 €, Sonderausgaben-Pauschbetrag 36 € je Person, SolZ-Freigrenze 40.700 € (Paar), BBG RV/AV 8.450 €/Monat (9,3 % RV / 1,3 % AV), BBG KV/PV 5.812,50 €/Monat (GKV 7,3 % + ½ Zusatzbeitrag, PV 1,8 % + 0,6 % Kinderlosenzuschlag bzw. −0,25 % je Kind ab 2. Kind; Sachsen +0,5 %). IV/IV mit Faktor ermittelt Y/X nach § 39f EStG auf drei Nachkommastellen abgerundet.",
+    "helpScopeTitle": "Geltungsbereich (DE)",
+    "helpScopeBody": "Gilt ausschließlich für deutsches Einkommen- und Lohnsteuerrecht (Zusammenveranlagung von Ehegatten / eingetragenen Lebenspartnern). Sonderfälle wie Freibeträge, Firmenwagen, Steuerklasse VI oder progressionswirksame Einkünfte sind nicht abgebildet.",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe & Grundlagen",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "Offline-HTML laden",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+  },
+  "en": {
+    "name": "English",
+    "appTitle": "Steuerklasse III/V vs IV/IV",
+    "regionNote": "Germany · Tax Year 2026",
+    "inputsHeading": "Income & Inputs",
+    "presetLabel": "Quick split",
+    "preset65": "65 / 35",
+    "preset80": "80 / 20",
+    "preset50": "50 / 50",
+    "preset100": "100 / 0",
+    "grossALabel": "Partner A Gross / Month",
+    "grossBLabel": "Partner B Gross / Month",
+    "swapLabel": "Swap A ⇄ B",
+    "resetLabel": "Reset",
+    "churchLabel": "Church tax",
+    "churchNone": "None",
+    "church8": "8 % (BY/BW)",
+    "church9": "9 %",
+    "childrenLabel": "Children (Care ins.)",
+    "children0": "0",
+    "children1": "1",
+    "children2": "2",
+    "children3": "3+",
+    "advancedSummary": "More parameters (Zusatzbeitrag, PKV, Saxony, III/V)",
+    "kvZusatzLabel": "GKV Zusatzbeitrag (%)",
+    "saxonyLabel": "Saxony state rule (PV +0.5%)",
+    "kvTypeALabel": "Health insurance A",
+    "kvTypeBLabel": "Health insurance B",
+    "kvGkv": "GKV (statutory)",
+    "kvPkv": "PKV (private)",
+    "pkvALabel": "PKV employee share A / mo (€)",
+    "pkvBLabel": "PKV employee share B / mo (€)",
+    "class3HolderLabel": "Assign Class III to",
+    "class3Auto": "Auto (higher earner)",
+    "class3A": "Partner A",
+    "class3B": "Partner B",
+    "resultsHeading": "Comparison: Monthly Cashflow & Year-End",
+    "takeawayTitle": "True annual tax is identical – only monthly timing differs",
+    "takeawayFactor": "Computed Faktor (§ 39f EStG)",
+    "shareBtn": "Share",
+    "copyBtn": "Copy summary",
+    "sharedToast": "Comparison link shared.",
+    "copiedLinkToast": "Comparison link copied.",
+    "copiedSummaryToast": "Summary copied to clipboard.",
+    "resetToast": "Inputs reset.",
+    "undoLabel": "Undo",
+    "restoredToast": "Previous inputs restored.",
+    "cardIvTitle": "Steuerklasse IV / IV",
+    "cardIiiTitle": "Steuerklasse III / V",
+    "cardFaktorTitle": "IV / IV mit Faktor",
+    "badgeOptional": "Optional filing",
+    "badgeMandatory": "Mandatory filing",
+    "monthlyCoupleLabel": "Couple Monthly Net",
+    "deltaBase": "Baseline",
+    "perMonth": "/ mo",
+    "partnerALine": "Partner A",
+    "partnerBLine": "Partner B",
+    "monthlyTaxLine": "Tax + Soli + Church / mo",
+    "monthlySvLine": "Social security / mo",
+    "yearEndLabel": "Year-end tax return",
+    "refundLabel": "Refund",
+    "owedLabel": "Tax owed",
+    "balancedLabel": "Balanced",
+    "annualNetLabel": "Annual Net after tax return",
+    "annualTaxLabel": "Annual Tax (Splitting)",
+    "chartHeading": "Annual View: Monthly Net vs Year-End Settlement",
+    "chartMonthlyBar": "12× Monthly Net",
+    "chartRefundBar": "+ Refund",
+    "chartOwedBar": "− Tax owed",
+    "notesHeading": "Practical Notes",
+    "noteFiling": "Combining III/V or IV mit Faktor requires filing an annual joint tax return (§ 46 Abs. 2 Nr. 3a EStG).",
+    "noteBenefits": "Wage-replacement benefits (Elterngeld, sick pay, ALG I) depend on monthly net pay — switching early can change benefit amounts.",
+    "noteJoint": "Under joint assessment (Zusammenveranlagung), your final annual tax always follows the Splitting tariff (§ 32a Abs. 5 EStG); tax classes only shift monthly withholding.",
+    "disclaimer": "For local informational estimation only (2026 parameters: § 32a, § 39b, § 39f EStG, BMF PAP 2026 & 2026 social security caps). Not official tax or legal advice.",
+    "helpIntro": "This tool runs 100% locally in your browser (zero uploads) to compare monthly net cashflow and year-end tax reconciliation for married couples / civil partners in Germany (2026 rules).",
+    "helpFormulaTitle": "2026 Calculation Basis (Germany)",
+    "helpFormulaBody": "Basic allowance €12,348 (€24,696 joint under § 32a EStG), employee lump-sum €1,230, special expenses €36/person, Soli threshold €40,700 (joint), pension/unemployment cap €8,450/mo (9.3% RV / 1.3% AV), health/care cap €5,812.50/mo (GKV 7.3% + ½ Zusatzbeitrag, PV 1.8% + 0.6% childless surcharge or −0.25% per additional child; Saxony +0.5%). IV/IV mit Faktor computes Y/X under § 39f EStG truncated to 3 decimals.",
+    "helpScopeTitle": "Scope (DE only)",
+    "helpScopeBody": "Applies strictly to German income and wage tax law for jointly assessed married couples. Edge cases such as tax-free allowances (Freibeträge), company cars, Class VI second jobs, or progression income are excluded.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Legal Basis",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// 2026 German income tax (§ 32a, § 39b, § 39f EStG), SolZ (§ 3 SolzG),
+// and statutory social security parameters (Rechengrößen 2026).
+const TAX_2026 = Object.freeze({
+  year: 2026,
+  grundfreibetrag: 12348,
+  zone2End: 17799,
+  zone3End: 69878,
+  zone4End: 277825,
+  werbungskostenPauschbetrag: 1230,
+  sonderausgabenPauschbetrag: 36,
+  sonstigeVorsorgeCap: 1900,
+  w1Stkl5: 14071,
+  w2Stkl5: 34939,
+  w3Stkl5: 222260,
+  soliThresholdSingle: 20350,
+  soliThresholdSplitting: 40700,
+  soliRate: 0.055,
+  soliMilderungRate: 0.119,
+  bbgRvMonthly: 8450,
+  bbgKvMonthly: 5812.5,
+  rvEmployeeRate: 0.093,
+  avEmployeeRate: 0.013,
+  kvBaseEmployeeRate: 0.073,
+  defaultKvZusatzPct: 2.9,
+  pvEmployeeBaseRate: 0.018,
+  pvSaxonyExtraEmployeeRate: 0.005,
+  pvChildlessSurcharge: 0.006,
+  pvChildDiscountStep: 0.0025,
+  pvMaxDiscountSteps: 4
+});
+
+function clampNum(v, min, max, fallback = 0) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function roundEuro(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+// § 32a Abs. 1 EStG 2026 (annual taxable income zvE -> annual income tax in whole euros)
+function calcIncomeTax2026(zve) {
+  const x = Math.floor(Math.max(0, Number(zve) || 0));
+  if (x <= TAX_2026.grundfreibetrag) return 0;
+  if (x <= TAX_2026.zone2End) {
+    const y = (x - TAX_2026.grundfreibetrag) / 10000;
+    return Math.floor((914.51 * y + 1400) * y);
+  }
+  if (x <= TAX_2026.zone3End) {
+    const z = (x - TAX_2026.zone2End) / 10000;
+    return Math.floor((173.10 * z + 2397) * z + 1034.87);
+  }
+  if (x <= TAX_2026.zone4End) {
+    return Math.floor(0.42 * x - 11135.63);
+  }
+  return Math.floor(0.45 * x - 19470.38);
+}
+
+// § 32a Abs. 5 EStG Splittingtarif
+function calcSplittingTax2026(zveCouple) {
+  const half = Math.floor(Math.max(0, Number(zveCouple) || 0) / 2);
+  return 2 * calcIncomeTax2026(half);
+}
+
+// § 39b Abs. 2 S. 7 EStG / PAP 2026 (UP5-6 & MST5-6)
+function up5_6(zx) {
+  const st1 = calcIncomeTax2026(Math.floor(zx * 1.25));
+  const st2 = calcIncomeTax2026(Math.floor(zx * 0.75));
+  return Math.max(0, Math.floor(2 * (st1 - st2)));
+}
+
+function calcTaxClass5(zve) {
+  const zzx = Math.floor(Math.max(0, Number(zve) || 0));
+  if (zzx <= 0) return 0;
+  let st;
+  if (zzx > TAX_2026.w2Stkl5) {
+    const vergl = up5_6(TAX_2026.w2Stkl5);
+    const hoch = Math.min(zzx, TAX_2026.w3Stkl5) - TAX_2026.w2Stkl5;
+    const top = Math.max(0, zzx - TAX_2026.w3Stkl5);
+    st = Math.floor(vergl + hoch * 0.42 + top * 0.45);
+  } else {
+    st = up5_6(zzx);
+  }
+  if (zzx > TAX_2026.w1Stkl5) {
+    const mist = Math.floor(zzx * 0.14);
+    if (mist > st) st = mist;
+  }
+  return Math.max(0, st);
+}
+
+// § 3 SolzG 2026
+function calcSoli(taxAmount, isSplittingOrClass3) {
+  const tax = Math.max(0, Number(taxAmount) || 0);
+  const threshold = isSplittingOrClass3 ? TAX_2026.soliThresholdSplitting : TAX_2026.soliThresholdSingle;
+  if (tax <= threshold) return 0;
+  const full = tax * TAX_2026.soliRate;
+  const mild = (tax - threshold) * TAX_2026.soliMilderungRate;
+  return roundEuro(Math.min(full, mild));
+}
+
+function calcSocialSecurity(grossMonthly, opts) {
+  const g = clampNum(grossMonthly, 0, 1000000, 0);
+  if (g <= 0) {
+    return {
+      grossMonthly: 0,
+      grossAnnual: 0,
+      rvMonthly: 0,
+      avMonthly: 0,
+      kvMonthly: 0,
+      pvMonthly: 0,
+      svMonthly: 0,
+      kvDeductibleAnnual: 0,
+      pvDeductibleAnnual: 0,
+      rvDeductibleAnnual: 0,
+      avDeductibleAnnual: 0,
+      vorsorgeTotalAnnual: 0
+    };
+  }
+  const rvBase = Math.min(g, TAX_2026.bbgRvMonthly);
+  const kvBase = Math.min(g, TAX_2026.bbgKvMonthly);
+
+  const rvMonthly = roundEuro(rvBase * TAX_2026.rvEmployeeRate);
+  const avMonthly = roundEuro(rvBase * TAX_2026.avEmployeeRate);
+
+  let kvMonthly = 0;
+  let kvDeductibleAnnual = 0;
+  if (opts.kvType === 'pkv') {
+    kvMonthly = roundEuro(clampNum(opts.pkvMonthly, 0, 10000, 0));
+    // Approximate basis protection share (80%) for Vorsorgeaufwendungen
+    kvDeductibleAnnual = roundEuro(kvMonthly * 12 * 0.8);
+  } else {
+    const zusatzRate = clampNum(opts.kvZusatzPct, 0, 15, TAX_2026.defaultKvZusatzPct) / 100;
+    const kvRate = TAX_2026.kvBaseEmployeeRate + zusatzRate / 2;
+    kvMonthly = roundEuro(kvBase * kvRate);
+    // § 10 Abs. 1 Nr. 3a EStG: 4% reduction on general rate (7.3% -> ~7.0%) for Krankengeld
+    const kvBaseRate = TAX_2026.kvBaseEmployeeRate * 0.96 + zusatzRate / 2;
+    kvDeductibleAnnual = roundEuro(kvBase * kvBaseRate * 12);
+  }
+
+  let pvRate = TAX_2026.pvEmployeeBaseRate + (opts.isSaxony ? TAX_2026.pvSaxonyExtraEmployeeRate : 0);
+  const kids = Math.max(0, Math.min(10, Math.floor(Number(opts.childrenCount) || 0)));
+  if (kids === 0) {
+    pvRate += TAX_2026.pvChildlessSurcharge;
+  } else if (kids >= 2) {
+    const steps = Math.min(kids - 1, TAX_2026.pvMaxDiscountSteps);
+    pvRate -= steps * TAX_2026.pvChildDiscountStep;
+  }
+  pvRate = Math.max(0.005, pvRate);
+  const pvMonthly = opts.kvType === 'pkv' ? 0 : roundEuro(kvBase * pvRate);
+  const pvDeductibleAnnual = pvMonthly * 12;
+
+  const rvDeductibleAnnual = rvMonthly * 12;
+  const avDeductibleAnnual = avMonthly * 12;
+  const basisKvPv = kvDeductibleAnnual + pvDeductibleAnnual;
+  const sonstigeCap = Math.max(basisKvPv, Math.min(TAX_2026.sonstigeVorsorgeCap, basisKvPv + avDeductibleAnnual));
+  const vorsorgeTotalAnnual = roundEuro(rvDeductibleAnnual + sonstigeCap);
+
+  return {
+    grossMonthly: roundEuro(g),
+    grossAnnual: roundEuro(g * 12),
+    rvMonthly,
+    avMonthly,
+    kvMonthly,
+    pvMonthly,
+    svMonthly: roundEuro(rvMonthly + avMonthly + kvMonthly + pvMonthly),
+    kvDeductibleAnnual,
+    pvDeductibleAnnual,
+    rvDeductibleAnnual,
+    avDeductibleAnnual,
+    vorsorgeTotalAnnual
+  };
+}
+
+function calcPartnerZve(sv, includeSap = true) {
+  if (sv.grossAnnual <= 0) return 0;
+  const wk = Math.min(sv.grossAnnual, TAX_2026.werbungskostenPauschbetrag);
+  const sap = includeSap ? TAX_2026.sonderausgabenPauschbetrag : 0;
+  return Math.max(0, Math.floor(sv.grossAnnual - wk - sv.vorsorgeTotalAnnual - sap));
+}
+
+function calcIndividualWithholding(sv, taxClass, churchRate, faktor = 1) {
+  if (sv.grossMonthly <= 0) {
+    return {
+      taxClass,
+      lstAnnual: 0,
+      lstMonthly: 0,
+      soliMonthly: 0,
+      kistMonthly: 0,
+      taxTotalMonthly: 0,
+      netMonthly: 0
+    };
+  }
+  let lstAnnual = 0;
+  if (taxClass === 'III') {
+    const zve = calcPartnerZve(sv, true);
+    lstAnnual = calcSplittingTax2026(zve);
+  } else if (taxClass === 'V') {
+    const zve = calcPartnerZve(sv, false);
+    lstAnnual = calcTaxClass5(zve);
+  } else {
+    const zve = calcPartnerZve(sv, true);
+    lstAnnual = calcIncomeTax2026(zve);
+    if (taxClass === 'IV-F') {
+      lstAnnual = Math.floor(lstAnnual * faktor);
+    }
+  }
+  const soliAnnual = calcSoli(lstAnnual, taxClass === 'III');
+  const kistAnnual = roundEuro(lstAnnual * churchRate);
+
+  const lstMonthly = roundEuro(lstAnnual / 12);
+  const soliMonthly = roundEuro(soliAnnual / 12);
+  const kistMonthly = roundEuro(kistAnnual / 12);
+  const taxTotalMonthly = roundEuro(lstMonthly + soliMonthly + kistMonthly);
+  const netMonthly = roundEuro(sv.grossMonthly - sv.svMonthly - taxTotalMonthly);
+
+  return {
+    taxClass,
+    lstAnnual,
+    lstMonthly,
+    soliMonthly,
+    kistMonthly,
+    taxTotalMonthly,
+    netMonthly
+  };
+}
+
+function buildScenario(id, pA, pB, annualCouple, svA, svB) {
+  const monthlyNetA = pA.netMonthly;
+  const monthlyNetB = pB.netMonthly;
+  const monthlyNetTotal = roundEuro(monthlyNetA + monthlyNetB);
+  const monthlyTaxTotal = roundEuro(pA.taxTotalMonthly + pB.taxTotalMonthly);
+  const monthlySvTotal = roundEuro(svA.svMonthly + svB.svMonthly);
+  const annualWithheldTax = roundEuro(monthlyTaxTotal * 12);
+  // Positive reconciliation = Erstattung (refund); negative = Nachzahlung (owed)
+  const reconciliation = roundEuro(annualWithheldTax - annualCouple.totalTax);
+  const annualNetTotal = roundEuro((svA.grossAnnual + svB.grossAnnual) - (monthlySvTotal * 12) - annualCouple.totalTax);
+
+  return {
+    id,
+    partnerA: pA,
+    partnerB: pB,
+    monthlyNetA,
+    monthlyNetB,
+    monthlyNetTotal,
+    monthlyTaxTotal,
+    monthlySvTotal,
+    annualWithheldTax,
+    annualTaxLiability: annualCouple.totalTax,
+    reconciliation,
+    reconciliationType: Math.abs(reconciliation) < 12 ? 'balanced' : reconciliation > 0 ? 'refund' : 'owed',
+    annualNetTotal
+  };
+}
+
+function compareTaxClasses(rawInput = {}) {
+  const grossA = clampNum(rawInput.grossA, 0, 1000000, 5200);
+  const grossB = clampNum(rawInput.grossB, 0, 1000000, 2800);
+  const churchRate = clampNum(rawInput.churchRate, 0, 0.09, 0);
+  const childrenCount = Math.max(0, Math.min(10, Math.floor(Number(rawInput.childrenCount) || 0)));
+  const kvZusatzPct = clampNum(rawInput.kvZusatzPct, 0, 15, TAX_2026.defaultKvZusatzPct);
+  const isSaxony = Boolean(rawInput.isSaxony);
+  const kvTypeA = rawInput.kvTypeA === 'pkv' ? 'pkv' : 'gkv';
+  const kvTypeB = rawInput.kvTypeB === 'pkv' ? 'pkv' : 'gkv';
+  const pkvA = clampNum(rawInput.pkvA, 0, 10000, 450);
+  const pkvB = clampNum(rawInput.pkvB, 0, 10000, 450);
+  const class3HolderPref = rawInput.class3Holder === 'A' || rawInput.class3Holder === 'B' ? rawInput.class3Holder : 'auto';
+
+  const svA = calcSocialSecurity(grossA, { kvType: kvTypeA, pkvMonthly: pkvA, kvZusatzPct, childrenCount, isSaxony });
+  const svB = calcSocialSecurity(grossB, { kvType: kvTypeB, pkvMonthly: pkvB, kvZusatzPct, childrenCount, isSaxony });
+
+  // Joint annual taxable income (Zusammenveranlagung)
+  const wkA = svA.grossAnnual > 0 ? Math.min(svA.grossAnnual, TAX_2026.werbungskostenPauschbetrag) : 0;
+  const wkB = svB.grossAnnual > 0 ? Math.min(svB.grossAnnual, TAX_2026.werbungskostenPauschbetrag) : 0;
+  const sapCouple = (svA.grossAnnual > 0 || svB.grossAnnual > 0) ? TAX_2026.sonderausgabenPauschbetrag * 2 : 0;
+  const zveCouple = Math.max(0, Math.floor((svA.grossAnnual - wkA) + (svB.grossAnnual - wkB) - svA.vorsorgeTotalAnnual - svB.vorsorgeTotalAnnual - sapCouple));
+
+  const estCouple = calcSplittingTax2026(zveCouple);
+  const soliCouple = calcSoli(estCouple, true);
+  const kistCouple = roundEuro(estCouple * churchRate);
+  const totalTaxCouple = roundEuro(estCouple + soliCouple + kistCouple);
+  const annualCouple = { zveCouple, estCouple, soliCouple, kistCouple, totalTax: totalTaxCouple };
+
+  // 1. Steuerklasse IV / IV
+  const ivA = calcIndividualWithholding(svA, 'IV', churchRate);
+  const ivB = calcIndividualWithholding(svB, 'IV', churchRate);
+  const iv_iv = buildScenario('iv_iv', ivA, ivB, annualCouple, svA, svB);
+
+  // 2. Steuerklasse III / V (assign III to higher earner unless overridden)
+  const holder3 = class3HolderPref === 'auto' ? (grossB > grossA ? 'B' : 'A') : class3HolderPref;
+  const iiiA = calcIndividualWithholding(svA, holder3 === 'A' ? 'III' : 'V', churchRate);
+  const iiiB = calcIndividualWithholding(svB, holder3 === 'B' ? 'III' : 'V', churchRate);
+  const iii_v = buildScenario('iii_v', iiiA, iiiB, annualCouple, svA, svB);
+  iii_v.holder3 = holder3;
+  iii_v.deltaMonthlyVsIV = roundEuro(iii_v.monthlyNetTotal - iv_iv.monthlyNetTotal);
+
+  // 3. Steuerklasse IV / IV mit Faktor (§ 39f EStG)
+  const sumLstIV = ivA.lstAnnual + ivB.lstAnnual;
+  let faktor = 1;
+  if (sumLstIV > 0) {
+    if (estCouple <= 0) {
+      faktor = 0;
+    } else {
+      // Truncated to 3 decimal places without rounding up, max 1.000
+      faktor = Math.min(1, Math.floor((estCouple / sumLstIV) * 1000) / 1000);
+    }
+  }
+  const fA = calcIndividualWithholding(svA, 'IV-F', churchRate, faktor);
+  const fB = calcIndividualWithholding(svB, 'IV-F', churchRate, faktor);
+  const iv_faktor = buildScenario('iv_faktor', fA, fB, annualCouple, svA, svB);
+  iv_faktor.faktor = faktor;
+  iv_faktor.deltaMonthlyVsIV = roundEuro(iv_faktor.monthlyNetTotal - iv_iv.monthlyNetTotal);
+
+  iv_iv.deltaMonthlyVsIV = 0;
+
+  return {
+    input: {
+      grossA,
+      grossB,
+      churchRate,
+      childrenCount,
+      kvZusatzPct,
+      isSaxony,
+      kvTypeA,
+      kvTypeB,
+      pkvA,
+      pkvB,
+      class3Holder: class3HolderPref
+    },
+    svA,
+    svB,
+    annualCouple,
+    faktor,
+    scenarios: {
+      iv_iv,
+      iii_v,
+      iv_faktor
+    }
+  };
+}
+
+const TaxEngine = {
+  TAX_2026,
+  calcIncomeTax2026,
+  calcSplittingTax2026,
+  calcTaxClass5,
+  calcSoli,
+  calcSocialSecurity,
+  compareTaxClasses
+};
+
+if (typeof module !== 'undefined') module.exports = TaxEngine;
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'de-steuerklasse.language';
+const stateStorageKey = 'de-steuerklasse.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+let toastTimer = 0;
+let lastUndoSnapshot = null;
+let hasUserEdited = false;
+
+// Used by site.js canApplyUpdate()
+function hasPendingWork() {
+  return hasUserEdited;
+}
+
+function showToast(message, durationMs = 1800, withUndo = false) {
+  if (!toast || !toastText) return;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (undoBtn) undoBtn.hidden = !withUndo;
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (undoBtn) undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+const DEFAULT_STATE = Object.freeze({
+  grossA: 5200,
+  grossB: 2800,
+  churchRate: 0,
+  childrenCount: 0,
+  kvZusatzPct: 2.9,
+  isSaxony: false,
+  kvTypeA: 'gkv',
+  kvTypeB: 'gkv',
+  pkvA: 450,
+  pkvB: 450,
+  class3Holder: 'auto'
+});
+
+function sanitizeState(raw) {
+  const inputObj = raw && typeof raw === 'object' ? raw : {};
+  const num = (v, min, max, def) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def;
+  };
+  const church = [0, 0.08, 0.09].includes(Number(inputObj.churchRate)) ? Number(inputObj.churchRate) : DEFAULT_STATE.churchRate;
+  const kids = Math.max(0, Math.min(3, Math.floor(num(inputObj.childrenCount, 0, 10, DEFAULT_STATE.childrenCount))));
+  return {
+    grossA: Math.round(num(inputObj.grossA, 0, 50000, DEFAULT_STATE.grossA)),
+    grossB: Math.round(num(inputObj.grossB, 0, 50000, DEFAULT_STATE.grossB)),
+    churchRate: church,
+    childrenCount: kids,
+    kvZusatzPct: Math.round(num(inputObj.kvZusatzPct, 0, 10, DEFAULT_STATE.kvZusatzPct) * 10) / 10,
+    isSaxony: Boolean(inputObj.isSaxony),
+    kvTypeA: inputObj.kvTypeA === 'pkv' ? 'pkv' : 'gkv',
+    kvTypeB: inputObj.kvTypeB === 'pkv' ? 'pkv' : 'gkv',
+    pkvA: Math.round(num(inputObj.pkvA, 0, 3000, DEFAULT_STATE.pkvA)),
+    pkvB: Math.round(num(inputObj.pkvB, 0, 3000, DEFAULT_STATE.pkvB)),
+    class3Holder: inputObj.class3Holder === 'A' || inputObj.class3Holder === 'B' ? inputObj.class3Holder : 'auto'
+  };
+}
+
+function readHashParams() {
+  const hash = location.hash.replace(/^#/, '');
+  if (!hash) return null;
+  const p = new URLSearchParams(hash);
+  if (!p.has('a') && !p.has('b')) return null;
+  return sanitizeState({
+    grossA: p.get('a'),
+    grossB: p.get('b'),
+    churchRate: p.get('church'),
+    childrenCount: p.get('kids'),
+    kvZusatzPct: p.get('kv'),
+    isSaxony: p.get('sn') === '1',
+    kvTypeA: p.get('ka'),
+    kvTypeB: p.get('kb'),
+    pkvA: p.get('pa'),
+    pkvB: p.get('pb'),
+    class3Holder: p.get('h3')
+  });
+}
+
+function loadInitialState() {
+  const fromHash = readHashParams();
+  if (fromHash) return fromHash;
+  try {
+    const saved = localStorage.getItem('archive:de-steuerklasse:v001:' + stateStorageKey);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.schemaVersion === 1 && parsed.data) {
+        return sanitizeState(parsed.data);
+      }
+    }
+  } catch { /* fallback cleanly on corrupt JSON */ }
+  return { ...DEFAULT_STATE };
+}
+
+let state = loadInitialState();
+
+function persistState() {
+  try {
+    localStorage.setItem('archive:de-steuerklasse:v001:' + stateStorageKey, JSON.stringify({ schemaVersion: 1, data: state }));
+  } catch {}
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:de-steuerklasse:v001:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function fmtEuro(value, showSign = false) {
+  const code = currentLang() === 'de' ? 'de-DE' : 'en-US';
+  const rounded = Math.round(value);
+  const absStr = Math.abs(rounded).toLocaleString(code);
+  if (rounded < 0) return `−${absStr} €`;
+  if (showSign && rounded > 0) return `+${absStr} €`;
+  return `${absStr} €`;
+}
+
+function fmtFaktor(val) {
+  const s = Number(val).toFixed(3);
+  return currentLang() === 'de' ? s.replace('.', ',') : s;
+}
+
+function applyInputsToDom() {
+  el('grossA').value = String(state.grossA);
+  el('rangeA').value = String(Math.min(15000, state.grossA));
+  el('grossB').value = String(state.grossB);
+  el('rangeB').value = String(Math.min(15000, state.grossB));
+  el('kvZusatz').value = String(state.kvZusatzPct);
+  el('isSaxony').checked = state.isSaxony;
+  el('kvTypeA').value = state.kvTypeA;
+  el('kvTypeB').value = state.kvTypeB;
+  el('pkvA').value = String(state.pkvA);
+  el('pkvB').value = String(state.pkvB);
+  el('pkvAWrap').hidden = state.kvTypeA !== 'pkv';
+  el('pkvBWrap').hidden = state.kvTypeB !== 'pkv';
+  el('class3Holder').value = state.class3Holder;
+
+  for (const btn of document.querySelectorAll('#churchGroup .seg')) {
+    btn.classList.toggle('is-active', Number(btn.dataset.church) === state.churchRate);
+  }
+  for (const btn of document.querySelectorAll('#kidsGroup .seg')) {
+    btn.classList.toggle('is-active', Number(btn.dataset.kids) === state.childrenCount);
+  }
+}
+
+let lastComparison = null;
+
+function renderRecon(boxEl, valEl, scenario, t) {
+  boxEl.classList.remove('is-refund', 'is-owed');
+  if (scenario.reconciliationType === 'refund') {
+    boxEl.classList.add('is-refund');
+    valEl.textContent = `${t.refundLabel} ${fmtEuro(scenario.reconciliation, true)}`;
+  } else if (scenario.reconciliationType === 'owed') {
+    boxEl.classList.add('is-owed');
+    valEl.textContent = `${t.owedLabel} ${fmtEuro(scenario.reconciliation, true)}`;
+  } else {
+    valEl.textContent = `${t.balancedLabel} (${fmtEuro(0)})`;
+  }
+}
+
+function renderDelta(deltaEl, delta, t) {
+  deltaEl.classList.remove('is-neg');
+  if (Math.abs(delta) < 1) {
+    deltaEl.textContent = `0 € ${t.perMonth}`;
+  } else {
+    if (delta < 0) deltaEl.classList.add('is-neg');
+    deltaEl.textContent = `${fmtEuro(delta, true)} ${t.perMonth}`;
+  }
+}
+
+function renderComparison() {
+  const res = TaxEngine.compareTaxClasses(state);
+  lastComparison = res;
+  const t = messages[currentLang()];
+  const { iv_iv, iii_v, iv_faktor } = res.scenarios;
+
+  el('faktorValue').textContent = fmtFaktor(res.faktor);
+  el('faktorCardTitle').textContent = `${t.cardFaktorTitle} (${fmtFaktor(res.faktor)})`;
+
+  const holderA = iii_v.holder3 === 'A' ? 'III' : 'V';
+  const holderB = iii_v.holder3 === 'B' ? 'III' : 'V';
+  el('iiiCardTitle').textContent = `${t.cardIiiTitle} (${holderA}/${holderB})`;
+  el('iiiPartnerALabel').textContent = `${t.partnerALine} (${holderA})`;
+  el('iiiPartnerBLabel').textContent = `${t.partnerBLine} (${holderB})`;
+
+  // IV / IV
+  el('ivNetTotal').textContent = fmtEuro(iv_iv.monthlyNetTotal);
+  el('ivNetA').textContent = fmtEuro(iv_iv.monthlyNetA);
+  el('ivNetB').textContent = fmtEuro(iv_iv.monthlyNetB);
+  el('ivTax').textContent = fmtEuro(iv_iv.monthlyTaxTotal);
+  el('ivSv').textContent = fmtEuro(iv_iv.monthlySvTotal);
+  el('ivAnnualNet').textContent = fmtEuro(iv_iv.annualNetTotal);
+  renderRecon(el('ivReconBox'), el('ivReconVal'), iv_iv, t);
+
+  // III / V
+  el('iiiNetTotal').textContent = fmtEuro(iii_v.monthlyNetTotal);
+  renderDelta(el('iiiDelta'), iii_v.deltaMonthlyVsIV, t);
+  el('iiiNetA').textContent = fmtEuro(iii_v.monthlyNetA);
+  el('iiiNetB').textContent = fmtEuro(iii_v.monthlyNetB);
+  el('iiiTax').textContent = fmtEuro(iii_v.monthlyTaxTotal);
+  el('iiiSv').textContent = fmtEuro(iii_v.monthlySvTotal);
+  el('iiiAnnualNet').textContent = fmtEuro(iii_v.annualNetTotal);
+  renderRecon(el('iiiReconBox'), el('iiiReconVal'), iii_v, t);
+
+  // IV / IV mit Faktor
+  el('faktorNetTotal').textContent = fmtEuro(iv_faktor.monthlyNetTotal);
+  renderDelta(el('faktorDelta'), iv_faktor.deltaMonthlyVsIV, t);
+  el('faktorNetA').textContent = fmtEuro(iv_faktor.monthlyNetA);
+  el('faktorNetB').textContent = fmtEuro(iv_faktor.monthlyNetB);
+  el('faktorTax').textContent = fmtEuro(iv_faktor.monthlyTaxTotal);
+  el('faktorSv').textContent = fmtEuro(iv_faktor.monthlySvTotal);
+  el('faktorAnnualNet').textContent = fmtEuro(iv_faktor.annualNetTotal);
+  renderRecon(el('faktorReconBox'), el('faktorReconVal'), iv_faktor, t);
+
+  // Visual bars
+  const maxTotal = Math.max(
+    1,
+    iv_iv.monthlyNetTotal * 12 + Math.max(0, iv_iv.reconciliation),
+    iii_v.monthlyNetTotal * 12 + Math.max(0, iii_v.reconciliation),
+    iv_faktor.monthlyNetTotal * 12 + Math.max(0, iv_faktor.reconciliation)
+  );
+  const renderBar = (fillEl, adjEl, totalEl, sc) => {
+    const annualBase = sc.monthlyNetTotal * 12;
+    const basePct = Math.min(100, Math.max(0, (annualBase / maxTotal) * 100));
+    const adjAbs = Math.abs(sc.reconciliation);
+    const adjPct = Math.min(100 - basePct, (adjAbs / maxTotal) * 100);
+    fillEl.style.width = `${basePct.toFixed(1)}%`;
+    adjEl.className = 'bar-adj';
+    if (sc.reconciliationType === 'refund') {
+      adjEl.classList.add('is-refund');
+      adjEl.style.width = `${adjPct.toFixed(1)}%`;
+    } else if (sc.reconciliationType === 'owed') {
+      adjEl.classList.add('is-owed');
+      adjEl.style.width = `${Math.min(25, (adjAbs / maxTotal) * 100).toFixed(1)}%`;
+    } else {
+      adjEl.style.width = '0%';
+    }
+    totalEl.textContent = fmtEuro(sc.annualNetTotal);
+  };
+  renderBar(el('barIvFill'), el('barIvAdj'), el('barIvTotal'), iv_iv);
+  renderBar(el('barIiiFill'), el('barIiiAdj'), el('barIiiTotal'), iii_v);
+  renderBar(el('barFaktorFill'), el('barFaktorAdj'), el('barFaktorTotal'), iv_faktor);
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = `${t.appTitle} (${t.regionNote})`;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    if (Object.hasOwn(t, node.dataset.text)) node.textContent = t[node.dataset.text];
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'de-steuerklasse', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  renderComparison();
+}
+
+function updateState(patch, markEdited = true) {
+  state = sanitizeState({ ...state, ...patch });
+  if (markEdited) hasUserEdited = true;
+  applyInputsToDom();
+  persistState();
+  renderComparison();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:de-steuerklasse:v001:' + storageKey, choice);
+    else localStorage.removeItem('archive:de-steuerklasse:v001:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+window.addEventListener('hashchange', () => {
+  const fromHash = readHashParams();
+  if (fromHash) updateState(fromHash, false);
+});
+el('help').onclick = () => dialog.showModal();
+
+// Wire numeric & range inputs
+function wireGross(numId, rangeId, key) {
+  el(numId).addEventListener('input', () => {
+    const v = Number(el(numId).value);
+    if (Number.isFinite(v)) {
+      state = sanitizeState({ ...state, [key]: v });
+      el(rangeId).value = String(Math.min(15000, state[key]));
+      hasUserEdited = true;
+      persistState();
+      renderComparison();
+    }
+  });
+  el(numId).addEventListener('blur', () => applyInputsToDom());
+  el(rangeId).addEventListener('input', () => {
+    updateState({ [key]: Number(el(rangeId).value) });
+  });
+}
+wireGross('grossA', 'rangeA', 'grossA');
+wireGross('grossB', 'rangeB', 'grossB');
+
+// Presets
+el('preset65').onclick = () => updateState({ grossA: 5200, grossB: 2800 });
+el('preset80').onclick = () => updateState({ grossA: 6400, grossB: 1600 });
+el('preset50').onclick = () => updateState({ grossA: 4000, grossB: 4000 });
+el('preset100').onclick = () => updateState({ grossA: 6500, grossB: 0 });
+
+el('swapBtn').onclick = () => {
+  updateState({
+    grossA: state.grossB,
+    grossB: state.grossA,
+    kvTypeA: state.kvTypeB,
+    kvTypeB: state.kvTypeA,
+    pkvA: state.pkvB,
+    pkvB: state.pkvA
+  });
+};
+
+el('resetBtn').onclick = () => {
+  lastUndoSnapshot = { ...state };
+  updateState({ ...DEFAULT_STATE }, false);
+  hasUserEdited = false;
+  showToast(messages[currentLang()].resetToast, 4000, true);
+};
+
+if (undoBtn) {
+  undoBtn.onclick = () => {
+    if (!lastUndoSnapshot) return;
+    const restored = lastUndoSnapshot;
+    lastUndoSnapshot = null;
+    updateState(restored, true);
+    showToast(messages[currentLang()].restoredToast, 1800, false);
+  };
+}
+
+for (const btn of document.querySelectorAll('#churchGroup .seg')) {
+  btn.onclick = () => updateState({ churchRate: Number(btn.dataset.church) });
+}
+for (const btn of document.querySelectorAll('#kidsGroup .seg')) {
+  btn.onclick = () => updateState({ childrenCount: Number(btn.dataset.kids) });
+}
+
+el('kvZusatz').addEventListener('input', () => {
+  const v = Number(el('kvZusatz').value);
+  if (Number.isFinite(v)) {
+    state = sanitizeState({ ...state, kvZusatzPct: v });
+    hasUserEdited = true;
+    persistState();
+    renderComparison();
+  }
+});
+el('isSaxony').addEventListener('change', () => updateState({ isSaxony: el('isSaxony').checked }));
+el('kvTypeA').addEventListener('change', () => updateState({ kvTypeA: el('kvTypeA').value }));
+el('kvTypeB').addEventListener('change', () => updateState({ kvTypeB: el('kvTypeB').value }));
+el('pkvA').addEventListener('input', () => updateState({ pkvA: Number(el('pkvA').value) }));
+el('pkvB').addEventListener('input', () => updateState({ pkvB: Number(el('pkvB').value) }));
+el('class3Holder').addEventListener('change', () => updateState({ class3Holder: el('class3Holder').value }));
+
+function buildShareHash() {
+  const p = new URLSearchParams();
+  p.set('a', String(state.grossA));
+  p.set('b', String(state.grossB));
+  if (state.churchRate) p.set('church', String(state.churchRate));
+  if (state.childrenCount) p.set('kids', String(state.childrenCount));
+  if (state.kvZusatzPct !== DEFAULT_STATE.kvZusatzPct) p.set('kv', String(state.kvZusatzPct));
+  if (state.isSaxony) p.set('sn', '1');
+  if (state.kvTypeA !== 'gkv') { p.set('ka', 'pkv'); p.set('pa', String(state.pkvA)); }
+  if (state.kvTypeB !== 'gkv') { p.set('kb', 'pkv'); p.set('pb', String(state.pkvB)); }
+  if (state.class3Holder !== 'auto') p.set('h3', state.class3Holder);
+  return '#' + p.toString();
+}
+
+function buildShareSummaryText() {
+  const t = messages[currentLang()];
+  const c = lastComparison || TaxEngine.compareTaxClasses(state);
+  const { iv_iv, iii_v, iv_faktor } = c.scenarios;
+  return [
+    `${t.appTitle} (${t.regionNote})`,
+    `${t.partnerALine}: ${fmtEuro(state.grossA)} · ${t.partnerBLine}: ${fmtEuro(state.grossB)}`,
+    `IV/IV: ${fmtEuro(iv_iv.monthlyNetTotal)} ${t.perMonth} (${fmtEuro(iv_iv.reconciliation, true)})`,
+    `III/V: ${fmtEuro(iii_v.monthlyNetTotal)} ${t.perMonth} (${fmtEuro(iii_v.reconciliation, true)})`,
+    `IV+F (${fmtFaktor(c.faktor)}): ${fmtEuro(iv_faktor.monthlyNetTotal)} ${t.perMonth} (${fmtEuro(iv_faktor.reconciliation, true)})`
+  ].join('\n');
+}
+
+async function copyTextSafely(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  return false;
+}
+
+el('shareBtn').onclick = async () => {
+  const t = messages[currentLang()];
+  const shareUrl = location.protocol === 'file:'
+    ? 'https://peterkuo.github.io/de-steuerklasse/' + buildShareHash()
+    : location.origin + location.pathname + buildShareHash();
+  const summary = buildShareSummaryText();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: t.appTitle, text: summary, url: shareUrl });
+      showToast(t.sharedToast);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  const ok = await copyTextSafely(summary + '\n' + shareUrl);
+  showToast(ok ? t.copiedLinkToast : shareUrl, 2400);
+};
+
+el('copyBtn').onclick = async () => {
+  const t = messages[currentLang()];
+  const summary = buildShareSummaryText();
+  const ok = await copyTextSafely(summary);
+  showToast(ok ? t.copiedSummaryToast : summary, 2200);
+};
+
+// Keyboard shortcut: ? opens help when not typing in an input
+document.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA' && !dialog.open) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  }
+});
+
+// Global error fallback escape hatch
+window.addEventListener('error', () => {
+  showToast('Unexpected error. Reset inputs if needed.', 3000);
+});
+
+applyInputsToDom();
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'de-steuerklasse-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>

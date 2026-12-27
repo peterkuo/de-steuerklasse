@@ -48,3 +48,5 @@ node tools/preview.mjs
   - Headless Edge CDP 實測：桌機 (`1280x800`) 與手機 (`390x844`) 含展開進階參數零水平溢位、零遮擋、手機按鈕觸控尺寸達標；presets / swap / reset+undo / `localStorage` 重載還原 / URL hash 載入 / `de` 語系切換 / `file://offline.html` 離線單檔操作全數通過，0 `console.error` / `pageerror`。
   - 正式站驗證：`node tools/smoke.mjs --url https://peterkuo.github.io/de-steuerklasse/` PASS（`v001`）。
 - **實機待測項目**：iOS Safari / Android Chrome 實體手機加入主畫面圖示名稱與安全區實測。
+
+- 2026-12-27 (v002): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
