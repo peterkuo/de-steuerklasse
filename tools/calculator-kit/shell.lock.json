@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "de-steuerklasse",
+  "defaultLang": "de",
+  "accent": "#1d4ed8",
+  "accentSoft": "#eff6ff",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "507942233729a90d631e3492bb27a9a66d8cc978e5c1079089ecb5ef448392d8",
+    "site.js": "b868eaa88c34624c63baeb8f55a7fb981bc935385caad01a95f5ff70f08845e7",
+    "download.js": "73328821388116b55846b3aaba7d0a5d65b6a73fa9aa5702197ecd37fbf19b6a",
+    "style.css": "d37973aa5e5b84ffa92de4881ec22bcc2ba74427771ecc8b281f615beeef9d3f"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "version": "1.2.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "DE-ESTG-EUR: Strict non-negative EUR annual gross parser (0.00..1000000.00, 2 decimal places / cents, ungrouped, unsigned)",
+      "regional": true
+    },
+    "taxClassField": {
+      "kind": "field",
+      "basis": "German Lohnsteuerklasse enum (§ 38b EStG: strictly I, II, III, IV, V, VI)",
+      "regional": true
+    },
+    "eligibleChildrenField": {
+      "kind": "field",
+      "basis": "Eligible children integer (0..15) for Class II § 24b Entlastungsbetrag",
+      "regional": true
+    },
+    "annualGrossField": {
+      "kind": "field",
+      "basis": "Primary annual gross income in EUR (0.00..1000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "partnerGrossField": {
+      "kind": "field",
+      "basis": "Partner annual gross income in EUR (0.00..1000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "churchTaxField": {
+      "kind": "field",
+      "basis": "Kirchensteuer enum (0, 8 for BY/BW, 9 for other Länder)",
+      "regional": true
+    },
+    "soliSingleCliff": {
+      "kind": "boundary",
+      "basis": "§ 3 SolzG 2026 single Freigrenze €20,350: zvE €74,968 -> ESt €20,350 (SolZ €0.00); zvE €74,969 -> ESt €20,351 (SolZ €0.12 Milderungszone)",
+      "regional": true
+    },
+    "zone2StartCliff": {
+      "kind": "boundary",
+      "basis": "§ 32a Abs. 1 EStG 2026 Grundfreibetrag €12,348 + €1,266 lump-sum deductions: zvE €12,355 -> floor ESt €0; zvE €12,356 -> €1.00",
+      "regional": true
+    },
+    "zone3StartCliff": {
+      "kind": "boundary",
+      "basis": "§ 32a Abs. 1 EStG 2026 Zone 2/3 boundary at zvE €17,799 (€1,034) -> €17,800 (€1,035)",
+      "regional": true
+    }
+  }
+}

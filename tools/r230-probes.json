@@ -1,0 +1,255 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "60,000.00",
+      null
+    ],
+    "min": "0",
+    "max": "100000000",
+    "extra": [
+      [
+        "0",
+        0
+      ],
+      [
+        "12348.00",
+        1234800
+      ],
+      [
+        "60000.00",
+        6000000
+      ],
+      [
+        "1234.56",
+        123456
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "60000.123",
+        null
+      ]
+    ],
+    "basis": "DE-ESTG-EUR: Strict non-negative EUR annual gross parser (0.00..1000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "taxClassField": {
+      "field": "taxClass",
+      "outputId": "grundfreibetragEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "III",
+        2469600
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "VII",
+          null
+        ],
+        [
+          "1",
+          null
+        ],
+        [
+          "iii",
+          null
+        ]
+      ],
+      "basis": "German Lohnsteuerklasse enum (§ 38b EStG: strictly I, II, III, IV, V, VI)"
+    },
+    "eligibleChildrenField": {
+      "field": "eligibleChildrenCount",
+      "outputId": "entlastungsbetragEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "0",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "16",
+          null
+        ],
+        [
+          "1.5",
+          null
+        ],
+        [
+          "1,0",
+          null
+        ]
+      ],
+      "basis": "Eligible children integer (0..15) for Class II § 24b Entlastungsbetrag"
+    },
+    "annualGrossField": {
+      "field": "annualGrossEur",
+      "outputId": "primaryAnnualEstEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "60000.00",
+        1374700
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "60,000.00",
+          null
+        ],
+        [
+          "60000.123",
+          null
+        ]
+      ],
+      "basis": "Primary annual gross income in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "partnerGrossField": {
+      "field": "partnerAnnualGrossEur",
+      "outputId": "coupleJointEstEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "36000.00",
+        1883800
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "36,000.00",
+          null
+        ],
+        [
+          "36000.999",
+          null
+        ]
+      ],
+      "basis": "Partner annual gross income in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "churchTaxField": {
+      "field": "churchTaxRatePct",
+      "outputId": "primaryAnnualKistEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "9",
+        123723
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "7",
+          null
+        ],
+        [
+          "10",
+          null
+        ],
+        [
+          "8%",
+          null
+        ]
+      ],
+      "basis": "Kirchensteuer enum (0, 8 for BY/BW, 9 for other Länder)"
+    }
+  },
+  "boundaries": {
+    "soliSingleCliff": {
+      "field": "annualGrossEur",
+      "outputId": "primaryAnnualSoliEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "76233.00",
+        0
+      ],
+      "at": [
+        "76234.00",
+        0
+      ],
+      "after": [
+        "76235.00",
+        12
+      ],
+      "basis": "§ 3 SolzG 2026 single Freigrenze €20,350: zvE €74,968 -> ESt €20,350 (SolZ €0.00); zvE €74,969 -> ESt €20,351 (SolZ €0.12 Milderungszone)"
+    },
+    "zone2StartCliff": {
+      "field": "annualGrossEur",
+      "outputId": "primaryAnnualEstEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "13614.00",
+        0
+      ],
+      "at": [
+        "13621.00",
+        0
+      ],
+      "after": [
+        "13622.00",
+        100
+      ],
+      "basis": "§ 32a Abs. 1 EStG 2026 Grundfreibetrag €12,348 + €1,266 lump-sum deductions: zvE €12,355 -> floor ESt €0; zvE €12,356 -> €1.00"
+    },
+    "zone3StartCliff": {
+      "field": "annualGrossEur",
+      "outputId": "primaryAnnualEstEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "19064.00",
+        103400
+      ],
+      "at": [
+        "19065.00",
+        103400
+      ],
+      "after": [
+        "19066.00",
+        103500
+      ],
+      "basis": "§ 32a Abs. 1 EStG 2026 Zone 2/3 boundary at zvE €17,799 (€1,034) -> €17,800 (€1,035)"
+    }
+  }
+}

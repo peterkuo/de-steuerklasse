@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "de-steuerklasse",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "60,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "12348.00",
+          1234800
+        ],
+        [
+          "60000.00",
+          6000000
+        ],
+        [
+          "1234.56",
+          123456
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "60000.123",
+          null
+        ]
+      ],
+      "basis": "DE-ESTG-EUR: Strict non-negative EUR annual gross parser (0.00..1000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+    },
+    "fields": {
+      "taxClassField": {
+        "field": "taxClass",
+        "outputId": "grundfreibetragEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "III",
+          2469600
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "VII",
+            null
+          ],
+          [
+            "1",
+            null
+          ],
+          [
+            "iii",
+            null
+          ]
+        ],
+        "basis": "German Lohnsteuerklasse enum (§ 38b EStG: strictly I, II, III, IV, V, VI)"
+      },
+      "eligibleChildrenField": {
+        "field": "eligibleChildrenCount",
+        "outputId": "entlastungsbetragEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "0",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "16",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "1,0",
+            null
+          ]
+        ],
+        "basis": "Eligible children integer (0..15) for Class II § 24b Entlastungsbetrag"
+      },
+      "annualGrossField": {
+        "field": "annualGrossEur",
+        "outputId": "primaryAnnualEstEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "60000.00",
+          1374700
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "60,000.00",
+            null
+          ],
+          [
+            "60000.123",
+            null
+          ]
+        ],
+        "basis": "Primary annual gross income in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "partnerGrossField": {
+        "field": "partnerAnnualGrossEur",
+        "outputId": "coupleJointEstEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "36000.00",
+          1883800
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "36,000.00",
+            null
+          ],
+          [
+            "36000.999",
+            null
+          ]
+        ],
+        "basis": "Partner annual gross income in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "churchTaxField": {
+        "field": "churchTaxRatePct",
+        "outputId": "primaryAnnualKistEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "9",
+          123723
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "10",
+            null
+          ],
+          [
+            "8%",
+            null
+          ]
+        ],
+        "basis": "Kirchensteuer enum (0, 8 for BY/BW, 9 for other Länder)"
+      }
+    },
+    "boundaries": {
+      "soliSingleCliff": {
+        "field": "annualGrossEur",
+        "outputId": "primaryAnnualSoliEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "76233.00",
+          0
+        ],
+        "at": [
+          "76234.00",
+          0
+        ],
+        "after": [
+          "76235.00",
+          12
+        ],
+        "basis": "§ 3 SolzG 2026 single Freigrenze €20,350: zvE €74,968 -> ESt €20,350 (SolZ €0.00); zvE €74,969 -> ESt €20,351 (SolZ €0.12 Milderungszone)"
+      },
+      "zone2StartCliff": {
+        "field": "annualGrossEur",
+        "outputId": "primaryAnnualEstEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "13614.00",
+          0
+        ],
+        "at": [
+          "13621.00",
+          0
+        ],
+        "after": [
+          "13622.00",
+          100
+        ],
+        "basis": "§ 32a Abs. 1 EStG 2026 Grundfreibetrag €12,348 + €1,266 lump-sum deductions: zvE €12,355 -> floor ESt €0; zvE €12,356 -> €1.00"
+      },
+      "zone3StartCliff": {
+        "field": "annualGrossEur",
+        "outputId": "primaryAnnualEstEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "19064.00",
+          103400
+        ],
+        "at": [
+          "19065.00",
+          103400
+        ],
+        "after": [
+          "19066.00",
+          103500
+        ],
+        "basis": "§ 32a Abs. 1 EStG 2026 Zone 2/3 boundary at zvE €17,799 (€1,034) -> €17,800 (€1,035)"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "36000.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 1234800,
+        "isClass2MissingChild": false,
+        "primaryZveEur": 5873400,
+        "primaryAnnualEstEur": 1374700,
+        "primaryAnnualSoliEur": 0,
+        "primaryAnnualTotalTaxEur": 1374700,
+        "primaryMonthlyTaxEur": 114558
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Tax Class I -> 2026 Grundfreibetrag €12,348, €60k gross — Class I: GFB €12,348, zvE=60000-1230-36=58734, ESt2026(58734)=€13,747, SolZ=€0"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "II",
+        "eligibleChildrenCount": "1",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 426000,
+        "totalClassAllowanceEur": 1660800,
+        "isClass2MissingChild": false,
+        "primaryZveEur": 5447400,
+        "primaryAnnualEstEur": 1215400,
+        "primaryAnnualSoliEur": 0
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Tax Class II, 1 child -> €12,348 + €4,260 = €16,608 — Class II 1 child: GFB €12,348 + §24b €4,260 = €16,608; zvE=54474, ESt=€12,154"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "II",
+        "eligibleChildrenCount": "3",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 474000,
+        "totalClassAllowanceEur": 1708800,
+        "isClass2MissingChild": false,
+        "primaryZveEur": 5399400,
+        "primaryAnnualEstEur": 1197800
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Tax Class II, 3 children -> €12,348 + €4,260 + €480 = €17,088 — Class II 3 children: §24b = 4260 + 2*240 = €4,740; total allowance €17,088; zvE=53994, ESt=€11,978"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "III",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "36000.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 2469600,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 2469600,
+        "primaryZveEur": 5873400,
+        "primaryAnnualEstEur": 807800,
+        "primaryAnnualSoliEur": 0
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Tax Class III -> doubled Grundfreibetrag €24,696, €60k gross — Class III: GFB €24,696, 2*ESt(floor(58734/2))=2*ESt(29367)=€8,078"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "V",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "36000.00",
+        "partnerAnnualGrossEur": "60000.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 0,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 0,
+        "werbungskostenDedEur": 123000,
+        "sonderausgabenDedEur": 0,
+        "primaryZveEur": 3477000,
+        "primaryAnnualEstEur": 1037800
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5a: Tax Class V -> €0 Grundfreibetrag, €36k gross — Class V: GFB €0, WK €1,230, SAP €0 -> zvE=34770, PAP MST5-6=€10,378"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "VI",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "36000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 0,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 0,
+        "werbungskostenDedEur": 0,
+        "sonderausgabenDedEur": 0,
+        "primaryZveEur": 3600000,
+        "primaryAnnualEstEur": 1089300
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5b: Tax Class VI -> €0 Grundfreibetrag, €0 WK, €36k gross — Class VI: GFB €0, WK €0, SAP €0 -> zvE=36000, MST5-6=10448+floor((36000-34939)*0.42)=10448+445=€10,893"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "100000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 9873400,
+        "primaryAnnualEstEur": 3033200,
+        "primaryAnnualSoliEur": 118786,
+        "primaryAnnualTotalTaxEur": 3151986
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6: SolZ 2026 Milderungszone on Class I €100k gross — zvE=98734, ESt=€30,332; SolZ=min(30332*5.5%=1668.26, (30332-20350)*11.9%=1187.86)=€1,187.86"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "IV",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "36000.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "coupleJointEstEur": 1883800,
+        "ivIvAnnualEstEur": 1933700,
+        "ivIvReconciliationEur": 49900,
+        "iiiVAnnualEstEur": 1845600,
+        "iiiVReconciliationEur": -38200,
+        "faktorMilli": 974,
+        "ivFaktorAnnualEstEur": 1883300,
+        "ivFaktorReconciliationEur": -500
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7: Married couple €60k / €36k IV/IV vs III/V vs IV+Faktor — IV/IV €19,337 (+€499 refund), III/V €18,456 (-€382 owed), Faktor 0.974 -> €18,833 (-€5)"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "II",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 1234800,
+        "isClass2MissingChild": true,
+        "primaryAnnualEstEur": 1374700
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Tax Class II with 0 children flags isClass2MissingChild and grants €0 Entlastungsbetrag — Class II requires >=1 child; 0 children -> entlastungsbetrag=0, isClass2MissingChild=true"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "II",
+        "eligibleChildrenCount": "2",
+        "annualGrossEur": "54000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 450000,
+        "totalClassAllowanceEur": 1684800,
+        "isClass2MissingChild": false,
+        "primaryZveEur": 4823400,
+        "primaryAnnualEstEur": 993300
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Tax Class II with 2 children (€54k preset) -> €4,500 Entlastungsbetrag — 2 children: 4260+240=€4,500; zvE=54000-1266-4500=48234; ESt=€9,933"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "II",
+        "eligibleChildrenCount": "5",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 522000,
+        "totalClassAllowanceEur": 1756800,
+        "isClass2MissingChild": false
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Tax Class II with 5 children -> €4,260 + 4*€240 = €5,220 — 5 children: 4260 + 4*240 = €5,220; total allowance €17,568"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "II",
+        "eligibleChildrenCount": "15",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 762000,
+        "totalClassAllowanceEur": 1996800,
+        "isClass2MissingChild": false
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Tax Class II max 15 children -> €4,260 + 14*€240 = €7,620 — 15 children: 4260 + 14*240 = €7,620; total allowance €19,968"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "3",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 1234800,
+        "isClass2MissingChild": false,
+        "primaryAnnualEstEur": 1374700
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Tax Class I ignores eligibleChildrenCount for § 24b Entlastungsbetrag — § 24b Entlastungsbetrag applies strictly to Class II, never Class I"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "III",
+        "eligibleChildrenCount": "2",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 2469600,
+        "entlastungsbetragEur": 0,
+        "totalClassAllowanceEur": 2469600,
+        "primaryAnnualEstEur": 807800
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Tax Class III ignores eligibleChildrenCount for § 24b Entlastungsbetrag — Class III has doubled GFB €24,696 and €0 § 24b Entlastungsbetrag"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "0.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 1234800,
+        "werbungskostenDedEur": 0,
+        "sonderausgabenDedEur": 0,
+        "primaryZveEur": 0,
+        "primaryAnnualEstEur": 0,
+        "primaryAnnualTotalTaxEur": 0,
+        "primaryMonthlyTaxEur": 0,
+        "coupleJointEstEur": 0,
+        "faktorMilli": 1000
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zero income across both partners -> €0 tax, Faktor 1.000 — Zero gross -> €0 tax, Faktor defaults to 1.000"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "13614.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 1234800,
+        "primaryAnnualEstEur": 0,
+        "primaryAnnualSoliEur": 0
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Below Grundfreibetrag exact boundary: zvE = €12,348 -> €0 ESt — 13614 - 1230 - 36 = 12348 -> Zone 1 €0"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "19065.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 1779900,
+        "primaryAnnualEstEur": 103400
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zone 2 upper boundary: zvE = €17,799 -> ESt €1,034 — zvE=17799 -> floor((914.51*0.5451+1400)*0.5451)=€1,034"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "19066.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 1780000,
+        "primaryAnnualEstEur": 103500
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zone 3 lower boundary: zvE = €17,800 -> ESt €1,035 — zvE=17800 -> Zone 3 starts at €1,035"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "71144.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 6987800,
+        "primaryAnnualEstEur": 1821300,
+        "primaryAnnualSoliEur": 0
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zone 3 upper boundary: zvE = €69,878 -> ESt €18,213 — zvE=69878 -> ESt €18,213 (below €20,350 SolZ threshold)"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "71145.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 6987900,
+        "primaryAnnualEstEur": 1821300,
+        "primaryAnnualSoliEur": 0
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zone 4 lower boundary: zvE = €69,879 -> ESt €18,213 — zvE=69879 -> floor(0.42*69879-11135.63)=€18,213"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "279091.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 27782500,
+        "primaryAnnualEstEur": 10555000,
+        "primaryAnnualSoliEur": 580525
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zone 4 upper boundary: zvE = €277,825 -> ESt €105,550, full 5.5% SolZ €5,805.25 — zvE=277825 -> ESt €105,550; SolZ full 5.5% = €5,805.25"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "279092.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 27782600,
+        "primaryAnnualEstEur": 10555100,
+        "primaryAnnualSoliEur": 580531
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Zone 5 (Reichensteuer 45%): zvE = €277,826 -> ESt €105,551, SolZ €5,805.31 — zvE=277826 -> floor(0.45*277826-19470.38)=€105,551; SolZ 5.5%=€5,805.31"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "300000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "8"
+      },
+      "expected": {
+        "primaryZveEur": 29873400,
+        "primaryAnnualEstEur": 11495900,
+        "primaryAnnualSoliEur": 632275,
+        "primaryAnnualKistEur": 919672,
+        "primaryAnnualTotalTaxEur": 13047847
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class I high income €300,000 + 8% Kirchensteuer (BY/BW) — zvE=298734, ESt=€114,959, SolZ=€6,322.75, KiSt 8%=€9,196.72, total=€130,478.47"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "I",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "60000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "9"
+      },
+      "expected": {
+        "primaryAnnualEstEur": 1374700,
+        "primaryAnnualSoliEur": 0,
+        "primaryAnnualKistEur": 123723,
+        "primaryAnnualTotalTaxEur": 1498423,
+        "primaryMonthlyTaxEur": 124869
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class I €60,000 + 9% Kirchensteuer (other Länder) — ESt €13,747 * 9% = €1,237.23; total €14,984.23; monthly €1,248.69"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "III",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "100000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 2469600,
+        "primaryZveEur": 9873400,
+        "primaryAnnualEstEur": 2065200,
+        "primaryAnnualSoliEur": 0
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class III €100,000 -> ESt €20,652, SolZ €0 (below €40,700 joint Freigrenze) — Class III uses €40,700 SolZ Freigrenze -> €20,652 ESt pays €0 SolZ"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "III",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "200000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryAnnualEstEur": 6119600,
+        "primaryAnnualSoliEur": 243902
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class III €200,000 -> ESt €61,196, SolZ Milderungszone €2,439.02 — ESt=2*ESt(99367)=€61,196; SolZ=min(3365.78, (61196-40700)*0.119=2439.02)=€2,439.02"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "V",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "15301.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 1407100,
+        "primaryAnnualEstEur": 196800
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class V below W1 (€15,301 gross -> zvE €14,071): UP5-6 €1,968 — zvE=14071 <= W1(14071): UP5-6=€1,968"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "V",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "15302.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 1407200,
+        "primaryAnnualEstEur": 197000
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class V above W1 (€15,302 gross -> zvE €14,072): 14% minimum floor €1,970 — zvE=14072 > W1: floor(14072*0.14)=€1,970"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "V",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "36169.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 3493900,
+        "primaryAnnualEstEur": 1044800
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class V at W2 (€36,169 gross -> zvE €34,939): verglStkl5 €10,448 — zvE=34939 == W2: UP5-6(34939)=€10,448"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "VI",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "24000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "grundfreibetragEur": 0,
+        "werbungskostenDedEur": 0,
+        "sonderausgabenDedEur": 0,
+        "primaryZveEur": 2400000,
+        "primaryAnnualEstEur": 626800
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class VI second job €24,000 preset -> zvE €24,000, ESt €6,268 — Class VI €24,000: no WK, no SAP, no GFB -> MST5-6(24000)=€6,268"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "VI",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "250000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "primaryZveEur": 25000000,
+        "primaryAnnualEstEur": 10160500,
+        "primaryAnnualSoliEur": 558828
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Class VI high second job €250,000 (above W3 €222,260 -> 45% top marginal) — zvE=250000 > W3(222260): 10448 + floor((187321*42+27740*45)/100)=€101,605; SolZ=€5,588.28"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "IV",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "80000.00",
+        "partnerAnnualGrossEur": "20000.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "coupleJointEstEur": 2021200,
+        "ivIvAnnualEstEur": 2319200,
+        "ivIvReconciliationEur": 298000,
+        "iiiVAnnualEstEur": 1837400,
+        "iiiVReconciliationEur": -183800,
+        "faktorMilli": 871
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Married couple 80/20 split (€80k / €20k): IV/IV large refund, III/V owed — 80k/20k: IV/IV €23,192 (+€2,980 refund), III/V €18,374 (-€1,838 owed), Faktor 0.871"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "IV",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "50000.00",
+        "partnerAnnualGrossEur": "50000.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "coupleJointEstEur": 2021200,
+        "ivIvAnnualEstEur": 2021200,
+        "ivIvReconciliationEur": 0,
+        "iiiVAnnualEstEur": 2162300,
+        "iiiVReconciliationEur": 141100,
+        "faktorMilli": 1000
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Married couple 50/50 equal split (€50k / €50k): IV/IV exact €0, Faktor 1.000 — 50k/50k: IV/IV €20,212 exact €0 reconciliation, Faktor 1.000"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-steuerklasse-2026",
+      "input": {
+        "taxClass": "III",
+        "eligibleChildrenCount": "0",
+        "annualGrossEur": "65000.00",
+        "partnerAnnualGrossEur": "0.00",
+        "churchTaxRatePct": "0"
+      },
+      "expected": {
+        "coupleJointEstEur": 949800,
+        "ivIvAnnualEstEur": 1569700,
+        "ivIvReconciliationEur": 619900,
+        "iiiVAnnualEstEur": 949800,
+        "iiiVReconciliationEur": 0,
+        "faktorMilli": 605
+      },
+      "sourceRefs": [
+        "https://www.bmf-steuerrechner.de/"
+      ],
+      "derivation": [
+        "Married couple single-earner (€65k / €0): III/V matches joint tax exactly — 65k/0: III/V €9,498 == joint €9,498 (€0 settlement); IV/IV over-withholds €6,199; Faktor 0.605"
+      ]
+    }
+  ]
+}

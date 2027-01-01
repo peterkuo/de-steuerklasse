@@ -1,0 +1,68 @@
+{
+  "slug": "de-steuerklasse",
+  "region": "DE",
+  "modelFamily": "M12",
+  "defaultLang": "de",
+  "themeColor": "#1d4ed8",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "Germany Tax Class Comparator (DE)",
+  "displayNameZh": "德國夫妻稅級試算 (DE)",
+  "shortName": "Steuerklasse DE",
+  "descriptionEn": "Compare 2026 German Lohnsteuerklassen I–VI offline: €12,348/€24,696 Grundfreibetrag, Class II § 24b Entlastungsbetrag (€4,260 + €240/child), EStG § 32a tax, SolZ, church tax, and married IV/IV vs III/V vs IV+Faktor (§ 39f).",
+  "langs": ["de", "en", "zh-TW"],
+  "presets": {
+    "class1Single": {
+      "taxClass": "I",
+      "eligibleChildrenCount": "0",
+      "annualGrossEur": "60000.00",
+      "partnerAnnualGrossEur": "0.00",
+      "churchTaxRatePct": "0"
+    },
+    "class2SingleParent": {
+      "taxClass": "II",
+      "eligibleChildrenCount": "2",
+      "annualGrossEur": "54000.00",
+      "partnerAnnualGrossEur": "0.00",
+      "churchTaxRatePct": "0"
+    },
+    "couple6535": {
+      "taxClass": "III",
+      "eligibleChildrenCount": "0",
+      "annualGrossEur": "60000.00",
+      "partnerAnnualGrossEur": "36000.00",
+      "churchTaxRatePct": "0"
+    },
+    "class6SecondJob": {
+      "taxClass": "VI",
+      "eligibleChildrenCount": "0",
+      "annualGrossEur": "24000.00",
+      "partnerAnnualGrossEur": "0.00",
+      "churchTaxRatePct": "0"
+    }
+  },
+  "directoryNames": {
+    "en": "Germany Tax Class Comparator (DE)",
+    "zh-TW": "德國夫妻稅級試算 (DE)",
+    "zh-CN": "德国夫妻税级测算 (DE)",
+    "ja": "ドイツ夫婦税区分比較 (DE)",
+    "ko": "독일 부부 세금등급 비교 (DE)",
+    "es": "Comparador Fiscal Alemania (DE)",
+    "pt": "Comparador Fiscal Alemanha (DE)",
+    "fr": "Comparateur Fiscal Allemagne (DE)",
+    "de": "Steuerklassen-Vergleich III-V vs IV-IV (DE)",
+    "it": "Confronto Classi Fiscali Germania (DE)",
+    "ru": "Налоговые классы Германии (DE)",
+    "tr": "Almanya Vergi Sınıfı Karşılaştırma (DE)",
+    "ar": "مقارن الفئات الضريبية ألمانيا (DE)",
+    "hi": "जर्मनी कर वर्ग तुलना (DE)",
+    "bn": "জার্মানি কর শ্রেণি তুলনা (DE)",
+    "id": "Pembanding Kelas Pajak Jerman (DE)",
+    "vi": "So sánh Bậc thuế Đức (DE)",
+    "th": "เปรียบเทียบระดับภาษีเยอรมนี (DE)"
+  },
+  "lawScopeZh": "德國 2026 EStG § 32a 基本免稅額（€12,348／€24,696）、§ 38b 稅級 I–VI、§ 24b 單親減免額（€4,260 + €240／每增一子女）、§ 3 SolzG 團結稅、教會稅與夫妻 IV/IV vs III/V vs IV+Faktor（§ 39f）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "德國 2026 稅級 I–VI 免稅額與 Lohnsteuer 即時試算、單親 II 級減免與夫妻 IV/IV・III/V・IV+Faktor 比較、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（稅級總免稅額、月預扣稅額、夫妻推薦對照）與完整明細",
+  "phoneReasonZh": "行動裝置快速查詢德國 2026 稅級 I–VI 基本免稅額、單親減免額與夫妻稅級年度結算差異",
+  "desktopReasonZh": "桌面瀏覽器核對德國 2026 BMF EStG § 32a／§ 24b／§ 39f 完整稅額明細與 A4 列印存檔"
+}

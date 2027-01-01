@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="en" data-region="DE">
+<html lang="de" data-region="DE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Compare monthly net cashflow and year-end tax reconciliation between Steuerklasse III/V, IV/IV, and IV/IV mit Faktor in Germany (2026). 100% local & offline.">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="Steuerklassen-Vergleich 2026 für Deutschland (offline): Steuerklassen I–VI, Grundfreibetrag 12.348 € / 24.696 €, § 24b Entlastungsbetrag (4.260 € + 240 €/Kind), EStG § 32a, SolZ, Kirchensteuer &amp; Ehegatten IV/IV vs III/V vs IV+Faktor (§ 39f).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Steuerklasse III/V vs IV/IV (DE 2026)">
-  <meta property="og:description" content="Compare monthly net cashflow and year-end tax reconciliation for German married couples — 100% local, zero tracking.">
-  <title>Steuerklasse III/V vs IV/IV (DE)</title>
+  <meta property="og:title" content="Steuerklassen-Vergleich I–VI &amp; III/V vs IV/IV (DE 2026)">
+  <meta property="og:description" content="Offline-Rechner 2026 nach EStG § 32a, § 38b, § 24b &amp; § 39f: Alle 6 Steuerklassen, Grundfreibetrag, Entlastungsbetrag und Ehegatten-Splitting.">
+  <title>Steuerklassen-Vergleich I–VI (DE 2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
-  <script defer src="./tax.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,326 +29,210 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Zum Rechner springen</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong data-text="appTitle">Steuerklasse III/V vs IV/IV</strong>
-          <span class="region-pill" dir="ltr">DE</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M16 8.2a4.6 4.6 0 1 0 0 7.6M6.8 10.7h6.4M6.8 13.3h6.4" fill="none"></path>
+          </svg>
+          <strong data-text="appName">Steuerklassen I–VI (DE 2026)</strong>
         </div>
-        <div class="meta-row">
-          <small class="version-line" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
-          <small class="region-sub" data-text="regionNote">Germany · Tax Year 2026</small>
-        </div>
+        <span class="sub" data-text="appSub">Grundfreibetrag 12.348 € · § 24b Alleinerziehende · IV/IV vs III/V vs Faktor</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Sprache</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="de" selected>DE</option>
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="de-steuerklasse-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline-Version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">Info</button>
       </div>
     </header>
 
-    <div class="workspace">
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">BMF 2026 (EStG § 32a/§ 38b/§ 24b/§ 39f) · Grundfreibetrag 12.348 € / 24.696 € · SolZ-Freigrenze 20.350 € / 40.700 €</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="Steuerklassen-Kurzübersicht">
+      <div class="ms-item"><span data-text="msAllowance">Freibetrag</span><strong id="msAllowanceVal">12.348,00 €</strong></div>
+      <div class="ms-item"><span data-text="msMonthlyTax">Steuer/Mo</span><strong id="msMonthlyTaxVal">1.145,58 €</strong></div>
+      <div class="ms-item"><span data-text="msFaktor">Faktor §39f</span><strong id="msFaktorVal">0,974</strong></div>
+    </section>
+
+    <div class="calc-grid">
       <section class="panel inputs-panel" aria-labelledby="inputsHeading">
-        <div class="panel-head">
-          <h1 id="inputsHeading" data-text="inputsHeading">Income &amp; Inputs</h1>
-          <div class="preset-bar" role="group" aria-label="Presets">
-            <button type="button" class="chip" id="preset65" data-text="preset65">65 / 35</button>
-            <button type="button" class="chip" id="preset80" data-text="preset80">80 / 20</button>
-            <button type="button" class="chip" id="preset50" data-text="preset50">50 / 50</button>
-            <button type="button" class="chip" id="preset100" data-text="preset100">100 / 0</button>
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Eingaben 2026 (EUR)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Zurücksetzen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Schnellbeispiele">
+          <button type="button" class="chip" data-preset="class1Single" data-text="presetClass1">Klasse I (60k)</button>
+          <button type="button" class="chip" data-preset="class2SingleParent" data-text="presetClass2">Klasse II (2 Ki.)</button>
+          <button type="button" class="chip" data-preset="couple6535" data-text="presetCouple">Ehe 60k / 36k</button>
+          <button type="button" class="chip" data-preset="class6SecondJob" data-text="presetClass6">Klasse VI (24k)</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="taxClass" data-text="lblTaxClass">Lohnsteuerklasse (§ 38b EStG)</label>
+            <select id="taxClass" name="taxClass">
+              <option value="I" data-text="optClass1">I – Ledig / Alleinstehend</option>
+              <option value="II" data-text="optClass2">II – Alleinerziehend</option>
+              <option value="III" data-text="optClass3">III – Ehe (höherer Verd.)</option>
+              <option value="IV" data-text="optClass4">IV – Ehe (Standard)</option>
+              <option value="V" data-text="optClass5">V – Ehe (Partner III)</option>
+              <option value="VI" data-text="optClass6">VI – Zweitjob</option>
+            </select>
+            <small class="hint" data-text="hintTaxClass">Bestimmt Grundfreibetrag (12.348 € / 24.696 € / 0 €), § 24b-Entlastung und Lohnsteuertarif.</small>
+          </div>
+
+          <div class="field">
+            <label for="eligibleChildrenCount" data-text="lblChildren">Berücks. Kinder (§ 24b)</label>
+            <input id="eligibleChildrenCount" name="eligibleChildrenCount" type="text" inputmode="numeric" autocomplete="off" value="0">
+            <small class="hint" data-text="hintChildren">Nur Klasse II: 4.260 € für 1. Kind + 240 € je weiteres Kind (0–15).</small>
+          </div>
+
+          <div class="field">
+            <label for="annualGrossEur" data-text="lblAnnualGross">Jahresbrutto Person A (€)</label>
+            <input id="annualGrossEur" name="annualGrossEur" type="text" inputmode="decimal" autocomplete="off" value="60000.00">
+            <small class="hint" data-text="hintAnnualGross">Bruttoarbeitslohn pro Jahr in EUR (ohne Tausendertrenner, ≤2 Dez.).</small>
+          </div>
+
+          <div class="field">
+            <label for="partnerAnnualGrossEur" data-text="lblPartnerGross">Jahresbrutto Partner B (€)</label>
+            <input id="partnerAnnualGrossEur" name="partnerAnnualGrossEur" type="text" inputmode="decimal" autocomplete="off" value="36000.00">
+            <small class="hint" data-text="hintPartnerGross">Für Ehegatten-Vergleich IV/IV vs. III/V vs. IV+Faktor (0.00 bei Alleinverdiener).</small>
+          </div>
+
+          <div class="field field-wide">
+            <label for="churchTaxRatePct" data-text="lblChurchTax">Kirchensteuer</label>
+            <select id="churchTaxRatePct" name="churchTaxRatePct">
+              <option value="0" data-text="optChurch0">0 % – Keine Kirchensteuer</option>
+              <option value="8" data-text="optChurch8">8 % – Bayern / BW</option>
+              <option value="9" data-text="optChurch9">9 % – Übrige Länder</option>
+            </select>
+            <small class="hint" data-text="hintChurchTax">Kirchensteuersatz auf die jährliche Einkommen-/Lohnsteuer.</small>
           </div>
         </div>
 
-        <div class="income-grid">
-          <div class="field-card">
-            <label for="grossA" data-text="grossALabel">Partner A Gross / Month</label>
-            <div class="money-row" dir="ltr">
-              <input id="grossA" type="number" inputmode="decimal" min="0" max="50000" step="100" value="5200">
-              <span class="unit">€</span>
-            </div>
-            <input id="rangeA" type="range" min="0" max="15000" step="100" value="5200" aria-label="Partner A Gross Slider">
-          </div>
-
-          <div class="field-card">
-            <label for="grossB" data-text="grossBLabel">Partner B Gross / Month</label>
-            <div class="money-row" dir="ltr">
-              <input id="grossB" type="number" inputmode="decimal" min="0" max="50000" step="100" value="2800">
-              <span class="unit">€</span>
-            </div>
-            <input id="rangeB" type="range" min="0" max="15000" step="100" value="2800" aria-label="Partner B Gross Slider">
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">In diesem Browser speichern</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Gespeicherte Daten löschen</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Wirklich löschen?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Abbrechen</button>
           </div>
         </div>
-
-        <div class="input-actions">
-          <button id="swapBtn" type="button" class="btn-secondary" data-text="swapLabel">Swap A ⇄ B</button>
-          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetLabel">Reset</button>
-        </div>
-
-        <div class="quick-options">
-          <div class="opt-group">
-            <span class="opt-label" data-text="churchLabel">Church tax</span>
-            <div class="seg-group" id="churchGroup" role="group">
-              <button type="button" class="seg is-active" data-church="0" data-text="churchNone">None</button>
-              <button type="button" class="seg" data-church="0.08" data-text="church8">8 % (BY/BW)</button>
-              <button type="button" class="seg" data-church="0.09" data-text="church9">9 %</button>
-            </div>
-          </div>
-
-          <div class="opt-group">
-            <span class="opt-label" data-text="childrenLabel">Children (Care ins.)</span>
-            <div class="seg-group" id="kidsGroup" role="group">
-              <button type="button" class="seg is-active" data-kids="0" data-text="children0">0</button>
-              <button type="button" class="seg" data-kids="1" data-text="children1">1</button>
-              <button type="button" class="seg" data-kids="2" data-text="children2">2</button>
-              <button type="button" class="seg" data-kids="3" data-text="children3">3+</button>
-            </div>
-          </div>
-        </div>
-
-        <details id="advancedOpts" class="advanced-box">
-          <summary data-text="advancedSummary">More parameters (Zusatzbeitrag, PKV, Saxony, III/V)</summary>
-          <div class="advanced-grid">
-            <label class="inline-field">
-              <span data-text="kvZusatzLabel">GKV Zusatzbeitrag (%)</span>
-              <input id="kvZusatz" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.9">
-            </label>
-
-            <label class="inline-check">
-              <input id="isSaxony" type="checkbox">
-              <span data-text="saxonyLabel">Saxony state rule (PV +0.5%)</span>
-            </label>
-
-            <label class="inline-field">
-              <span data-text="kvTypeALabel">Health insurance A</span>
-              <select id="kvTypeA">
-                <option value="gkv" data-text="kvGkv">GKV (statutory)</option>
-                <option value="pkv" data-text="kvPkv">PKV (private)</option>
-              </select>
-            </label>
-
-            <label class="inline-field" id="pkvAWrap" hidden>
-              <span data-text="pkvALabel">PKV employee share A / mo (€)</span>
-              <input id="pkvA" type="number" inputmode="decimal" min="0" max="3000" step="10" value="450">
-            </label>
-
-            <label class="inline-field">
-              <span data-text="kvTypeBLabel">Health insurance B</span>
-              <select id="kvTypeB">
-                <option value="gkv" data-text="kvGkv">GKV (statutory)</option>
-                <option value="pkv" data-text="kvPkv">PKV (private)</option>
-              </select>
-            </label>
-
-            <label class="inline-field" id="pkvBWrap" hidden>
-              <span data-text="pkvBLabel">PKV employee share B / mo (€)</span>
-              <input id="pkvB" type="number" inputmode="decimal" min="0" max="3000" step="10" value="450">
-            </label>
-
-            <label class="inline-field">
-              <span data-text="class3HolderLabel">Assign Class III to</span>
-              <select id="class3Holder">
-                <option value="auto" data-text="class3Auto">Auto (higher earner)</option>
-                <option value="A" data-text="class3A">Partner A</option>
-                <option value="B" data-text="class3B">Partner B</option>
-              </select>
-            </label>
-          </div>
-        </details>
       </section>
 
-      <section class="results-col" aria-labelledby="resultsHeading">
-        <div class="panel takeaway-panel">
-          <div class="takeaway-top">
-            <div>
-              <h2 id="resultsHeading" data-text="resultsHeading">Comparison: Monthly Cashflow &amp; Year-End</h2>
-              <p class="takeaway-sub" data-text="takeawayTitle">True annual tax is identical – only monthly timing differs</p>
-            </div>
-            <div class="factor-box">
-              <span class="factor-label" data-text="takeawayFactor">Computed Faktor (§ 39f EStG)</span>
-              <strong id="faktorValue" class="num" dir="ltr">0,964</strong>
-            </div>
-          </div>
-          <div class="share-row">
-            <button id="shareBtn" type="button" class="btn-accent" data-text="shareBtn">Share</button>
-            <button id="copyBtn" type="button" class="btn-secondary" data-text="copyBtn">Copy summary</button>
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Ergebnis 2026: Freibeträge, Lohnsteuer &amp; Splitting</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Kopieren</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">CSV-Export</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Teilen</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">A4 drucken</button>
           </div>
         </div>
 
-        <div class="cards-grid" id="cardsGrid">
-          <!-- Card 1: IV / IV -->
-          <article class="tax-card" id="cardIv">
-            <div class="card-head">
-              <h3 data-text="cardIvTitle">Steuerklasse IV / IV</h3>
-              <span class="badge badge-neutral" data-text="badgeOptional">Optional filing</span>
-            </div>
-            <div class="hero-metric">
-              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
-              <div class="metric-row">
-                <output id="ivNetTotal" class="num hero-num" dir="ltr">0 €</output>
-                <span class="delta-pill delta-base" id="ivDelta" data-text="deltaBase">Baseline</span>
-              </div>
-            </div>
-            <dl class="breakdown">
-              <div><dt data-text="partnerALine">Partner A</dt><dd id="ivNetA" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="partnerBLine">Partner B</dt><dd id="ivNetB" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="ivTax" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="ivSv" class="num" dir="ltr">0 €</dd></div>
-            </dl>
-            <div class="reconcile-box" id="ivReconBox">
-              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
-              <strong id="ivReconVal" class="num recon-val" dir="ltr">0 €</strong>
-            </div>
-            <div class="annual-foot">
-              <span data-text="annualNetLabel">Annual Net after tax return</span>
-              <strong id="ivAnnualNet" class="num" dir="ltr">0 €</strong>
-            </div>
-          </article>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-          <!-- Card 2: III / V -->
-          <article class="tax-card" id="cardIii">
-            <div class="card-head">
-              <h3 id="iiiCardTitle" data-text="cardIiiTitle">Steuerklasse III / V</h3>
-              <span class="badge badge-warn" data-text="badgeMandatory">Mandatory filing</span>
-            </div>
-            <div class="hero-metric">
-              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
-              <div class="metric-row">
-                <output id="iiiNetTotal" class="num hero-num" dir="ltr">0 €</output>
-                <span class="delta-pill" id="iiiDelta" dir="ltr">+0 €</span>
-              </div>
-            </div>
-            <dl class="breakdown">
-              <div><dt id="iiiPartnerALabel" data-text="partnerALine">Partner A</dt><dd id="iiiNetA" class="num" dir="ltr">0 €</dd></div>
-              <div><dt id="iiiPartnerBLabel" data-text="partnerBLine">Partner B</dt><dd id="iiiNetB" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="iiiTax" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="iiiSv" class="num" dir="ltr">0 €</dd></div>
-            </dl>
-            <div class="reconcile-box" id="iiiReconBox">
-              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
-              <strong id="iiiReconVal" class="num recon-val" dir="ltr">0 €</strong>
-            </div>
-            <div class="annual-foot">
-              <span data-text="annualNetLabel">Annual Net after tax return</span>
-              <strong id="iiiAnnualNet" class="num" dir="ltr">0 €</strong>
-            </div>
-          </article>
-
-          <!-- Card 3: IV / IV mit Faktor -->
-          <article class="tax-card card-featured" id="cardFaktor">
-            <div class="card-head">
-              <h3 id="faktorCardTitle" data-text="cardFaktorTitle">IV / IV mit Faktor</h3>
-              <span class="badge badge-warn" data-text="badgeMandatory">Mandatory filing</span>
-            </div>
-            <div class="hero-metric">
-              <span class="metric-label" data-text="monthlyCoupleLabel">Couple Monthly Net</span>
-              <div class="metric-row">
-                <output id="faktorNetTotal" class="num hero-num" dir="ltr">0 €</output>
-                <span class="delta-pill" id="faktorDelta" dir="ltr">+0 €</span>
-              </div>
-            </div>
-            <dl class="breakdown">
-              <div><dt data-text="partnerALine">Partner A</dt><dd id="faktorNetA" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="partnerBLine">Partner B</dt><dd id="faktorNetB" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="monthlyTaxLine">Tax + Soli + Church / mo</dt><dd id="faktorTax" class="num" dir="ltr">0 €</dd></div>
-              <div><dt data-text="monthlySvLine">Social security / mo</dt><dd id="faktorSv" class="num" dir="ltr">0 €</dd></div>
-            </dl>
-            <div class="reconcile-box" id="faktorReconBox">
-              <span class="recon-label" data-text="yearEndLabel">Year-end tax return</span>
-              <strong id="faktorReconVal" class="num recon-val" dir="ltr">0 €</strong>
-            </div>
-            <div class="annual-foot">
-              <span data-text="annualNetLabel">Annual Net after tax return</span>
-              <strong id="faktorAnnualNet" class="num" dir="ltr">0 €</strong>
-            </div>
-          </article>
-        </div>
-
-        <div class="panel chart-panel">
-          <div class="chart-head">
-            <h2 data-text="chartHeading">Annual View: Monthly Net vs Year-End Settlement</h2>
-            <div class="chart-legend">
-              <span><i class="dot dot-monthly"></i><span data-text="chartMonthlyBar">12× Monthly Net</span></span>
-              <span><i class="dot dot-refund"></i><span data-text="chartRefundBar">+ Refund</span></span>
-              <span><i class="dot dot-owed"></i><span data-text="chartOwedBar">− Tax owed</span></span>
-            </div>
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiAllowance">Steuerklassen-Freibetrag</span>
+            <strong id="kpiAllowanceVal" class="kpi-value">12.348,00 €</strong>
           </div>
-          <div class="bars-list" id="barsList">
-            <div class="bar-row">
-              <span class="bar-name">IV / IV</span>
-              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barIvFill"></div><div class="bar-adj" id="barIvAdj"></div></div>
-              <span class="bar-total num" id="barIvTotal" dir="ltr">0 €</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-name">III / V</span>
-              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barIiiFill"></div><div class="bar-adj" id="barIiiAdj"></div></div>
-              <span class="bar-total num" id="barIiiTotal" dir="ltr">0 €</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-name">IV + F</span>
-              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="barFaktorFill"></div><div class="bar-adj" id="barFaktorAdj"></div></div>
-              <span class="bar-total num" id="barFaktorTotal" dir="ltr">0 €</span>
-            </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiMonthlyTax">Lohnsteuer+SolZ+KiSt / Mo</span>
+            <strong id="kpiMonthlyTaxVal" class="kpi-value">1.145,58 €</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiAnnualTax">Jahressteuer gesamt</span>
+            <strong id="kpiAnnualTaxVal" class="kpi-value">13.747,00 €</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiFaktor">Ehe-Faktor (§ 39f EStG)</span>
+            <strong id="kpiFaktorVal" class="kpi-value">0,974</strong>
           </div>
         </div>
 
-        <div class="panel notes-panel">
-          <h2 data-text="notesHeading">Practical Notes</h2>
-          <ul>
-            <li data-text="noteFiling"></li>
-            <li data-text="noteBenefits"></li>
-            <li data-text="noteJoint"></li>
-          </ul>
-          <p class="disclaimer" data-text="disclaimer"></p>
+        <div class="breakdown-block">
+          <h3 data-text="breakdownPrimaryHeading">Gewählte Steuerklasse: Freibeträge &amp; Jahressteuer 2026</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowGfb">Grundfreibetrag 2026 (§ 32a)</dt><dd id="rowGfbVal">—</dd></div>
+            <div><dt data-text="rowEntlastung">Entlastungsbetrag (§ 24b, Kl. II)</dt><dd id="rowEntlastungVal">—</dd></div>
+            <div><dt data-text="rowTotalAllowance">Gesamt-Freibetrag Steuerklasse</dt><dd id="rowTotalAllowanceVal">—</dd></div>
+            <div><dt data-text="rowWkSap">Werbungskosten + Sonderausgaben</dt><dd id="rowWkSapVal">—</dd></div>
+            <div><dt data-text="rowZve">Zu versteuerndes Einkommen (zvE)</dt><dd id="rowZveVal">—</dd></div>
+            <div><dt data-text="rowAnnualEst">Einkommen-/Lohnsteuer / Jahr</dt><dd id="rowAnnualEstVal">—</dd></div>
+            <div><dt data-text="rowAnnualSoli">Solidaritätszuschlag (§ 3 SolzG)</dt><dd id="rowAnnualSoliVal">—</dd></div>
+            <div><dt data-text="rowAnnualKist">Kirchensteuer / Jahr</dt><dd id="rowAnnualKistVal">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownCoupleHeading">Ehegatten-Vergleich 2026 (IV/IV vs. III/V vs. IV+Faktor)</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowCoupleJoint">Gemeinsame Jahres-ESt (Splitting)</dt><dd id="rowCoupleJointVal">—</dd></div>
+            <div><dt data-text="rowIvIv">IV / IV Abzug &amp; Jahresausgleich</dt><dd id="rowIvIvVal">—</dd></div>
+            <div><dt data-text="rowIiiV">III / V Abzug &amp; Jahresausgleich</dt><dd id="rowIiiVVal">—</dd></div>
+            <div><dt data-text="rowIvFaktor">IV / IV mit Faktor (§ 39f)</dt><dd id="rowIvFaktorVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Zwischenablage blockiert – Text unten markieren und kopieren:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Schließen</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
         </div>
       </section>
     </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Rechtsgrundlagen 2026 &amp; Hinweise</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.bmf-steuerrechner.de/" target="_blank" rel="noopener noreferrer">Bundesministerium der Finanzen (BMF) — Lohn- und Einkommensteuerrechner 2026 &amp; PAP 2026</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/estg/__24b.html" target="_blank" rel="noopener noreferrer">BMJ Gesetze im Internet — EStG § 24b (Entlastungsbetrag für Alleinerziehende) &amp; § 38b (Lohnsteuerklassen)</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/estg/__32a.html" target="_blank" rel="noopener noreferrer">BMJ Gesetze im Internet — EStG § 32a (2026 Einkommensteuertarif) &amp; SolzG § 3</a></li>
+      </ul>
+    </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-    <p data-text="helpIntro"></p>
-    <h3 data-text="helpFormulaTitle">2026 Calculation Basis (Germany)</h3>
-    <p data-text="helpFormulaBody"></p>
-    <h3 data-text="helpScopeTitle">Scope (DE only)</h3>
-    <p data-text="helpScopeBody"></p>
-    <p class="disclaimer" data-text="disclaimer"></p>
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">Info</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Schließen</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>de-steuerklasse-2026</code> · <span id="activeVersion">v004</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="de-steuerklasse.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatische Online-Updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Nach Updates suchen</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-    <footer>
-      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=de-steuerklasse&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" data-text="undoLabel" hidden>Undo</button>
-  </div>
 </body>
 </html>
